@@ -6,6 +6,7 @@ All notable changes to ONX Frost Glass are documented here.
 
 - Restored the missing frost-blue hairline between the left sidebar tabs and file explorer.
 - Kept the divider at one precise pixel so it clarifies the hierarchy without boxing in the glass surface.
+- Replaced the low-resolution README preview with a current 1920×1032 interface screenshot.
 
 ## 1.0.3 - 2026-11-29
 

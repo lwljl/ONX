@@ -2,7 +2,9 @@
 
 ONX Frost Glass（ONX 霜玻璃）是一款为 Obsidian 深色模式设计的冷色液态玻璃主题。它提供雾蓝环境光、悬浮玻璃面板、清晰的层级、长文排版优化，以及更适合长时间使用的设置界面。
 
-![ONX Frost Glass 主题主界面](screenshot.png)
+![ONX Frost Glass 1.0.4 主界面：冷色玻璃侧栏、长文排版、表格与提示块](screenshot.png)
+
+*ONX Frost Glass 1.0.4 · Obsidian 深色主界面*
 
 ## 特点
 
