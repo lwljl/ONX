@@ -2,6 +2,31 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.4 - 2026-11-29
+
+- Restored the missing frost-blue hairline between the left sidebar tabs and file explorer.
+- Kept the divider at one precise pixel so it clarifies the hierarchy without boxing in the glass surface.
+
+## 1.0.3 - 2026-11-29
+
+- Turned the left ribbon into a quiet navigation rail instead of a long glass panel nested inside the sidebar.
+- Restored the file explorer as one complete rounded glass surface.
+- Increased ribbon icon spacing and separated the sidebar toggle from the action stack.
+- Kept the rail equally clean when the left sidebar is collapsed.
+
+## 1.0.2 - 2026-11-29
+
+- Removed the overlap between the primary sidebar toggle and the first ribbon action in Obsidian 1.15.
+- Aligned the editor and right sidebar bottoms with the ribbon and left sidebar.
+- Removed the doubled right-sidebar rim and kept one consistent glass hairline.
+
+## 1.0.1 - 2026-11-29
+
+- Removed the remaining warm Border fallback from blockquotes.
+- Unified blockquote surfaces and markers with the frost-blue accent system.
+- Rebuilt the Community Themes screenshot so the preview content is no longer clipped.
+- Joined the left ribbon and sidebar into one aligned glass surface, removing the stray notch and the mismatched color band in current Obsidian versions.
+
 ## 1.0.0 - 2026-11-29
 
 - Prepared the first standalone ONX Frost Glass theme package for release.

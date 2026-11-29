@@ -1337,3 +1337,192 @@ body.theme-dark .status-bar {
     ) !important;
   border-top-color: rgba(180, 215, 255, 0.10) !important;
 }
+
+/* Document structure belongs to the frost accent. Warning and destructive
+   states keep their semantic colors, but quotes must not inherit warm stock
+   fallbacks from the upstream theme. */
+body.theme-dark {
+  --blockquote-border-color: #6fb5ff !important;
+  --blockquote-background-dark: rgba(92, 166, 255, 0.045) !important;
+}
+
+body.theme-dark .markdown-rendered blockquote,
+body.theme-dark .markdown-preview-view blockquote {
+  color: var(--text-normal) !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(92, 166, 255, 0.085),
+      rgba(202, 225, 255, 0.018) 58%,
+      transparent
+    ) !important;
+  border: 1px solid rgba(129, 195, 255, 0.10) !important;
+  border-inline-start: 0 !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px 0 rgba(214, 235, 255, 0.035) !important;
+}
+
+body.theme-dark .markdown-rendered blockquote::before,
+body.theme-dark .markdown-preview-view blockquote::before {
+  background:
+    linear-gradient(180deg, #9dcfff 0%, #6fb5ff 54%, #498fd8 100%) !important;
+  box-shadow: 0 0 12px rgba(92, 166, 255, 0.26);
+  opacity: 1 !important;
+}
+
+body.theme-dark .markdown-source-view.mod-cm6 .HyperMD-quote {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(92, 166, 255, 0.075),
+      rgba(202, 225, 255, 0.012) 62%,
+      transparent
+    ) !important;
+  box-shadow:
+    inset 3px 0 0 #6fb5ff,
+    inset 0 0 0 1px rgba(129, 195, 255, 0.08) !important;
+}
+
+/* Treat the ribbon as a quiet navigation rail instead of a narrow glass panel
+   nested inside the sidebar. The file explorer keeps the full rounded glass
+   surface, while the icons sit directly on the workspace background. */
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-ribbon.side-dock-ribbon.mod-primary {
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  flex: 0 0 48px !important;
+  position: relative !important;
+  z-index: 3 !important;
+  margin: var(--glass-gap) 0 var(--glass-gap) var(--glass-gap) !important;
+  padding: 10px 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  mix-blend-mode: normal !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-split.mod-left-split {
+  margin: var(--glass-gap) var(--glass-gap) var(--glass-gap) 0 !important;
+  border: 1px solid rgba(180, 215, 255, 0.13) !important;
+  border-radius: var(--glass-radius) !important;
+  background:
+    var(--glass-sheen),
+    linear-gradient(var(--glass-tint), var(--glass-tint)) !important;
+  box-shadow: var(--glass-shadow) !important;
+  overflow: hidden !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace.is-left-sidedock-open
+  > .workspace-split.mod-horizontal.mod-left-split {
+  height: auto !important;
+  min-height: 0 !important;
+  margin-left: 0 !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace:not(.is-left-sidedock-open)
+  > .workspace-ribbon.side-dock-ribbon.mod-primary {
+  margin-right: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-split.mod-left-split
+  .workspace-tabs.mod-top,
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-split.mod-left-split
+  .workspace-tabs.mod-top
+  .workspace-tab-header-container {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-bottom-color: rgba(174, 211, 255, 0.11) !important;
+  box-shadow: none !important;
+}
+
+/* Keep the toggle centered in the wider rail, then give the main action stack
+   a clearer section break and a calmer 8px rhythm. */
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-ribbon.side-dock-ribbon.mod-primary
+  > .sidebar-toggle-button.mod-primary.mod-left {
+  width: 100% !important;
+  margin: 0 !important;
+  padding-inline: 0 !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-ribbon.side-dock-ribbon.mod-primary
+  > .sidebar-toggle-button.mod-primary.mod-left
+  .clickable-icon {
+  flex: 0 0 32px !important;
+  margin: 0 !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-ribbon.side-dock-ribbon.mod-primary
+  > :is(.side-dock-actions, .side-dock-settings) {
+  width: 100% !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-ribbon.side-dock-ribbon.mod-primary
+  > .sidebar-toggle-button.mod-primary.mod-left
+  + .side-dock-actions {
+  margin-top: 40px !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-ribbon.side-dock-ribbon.mod-primary
+  .clickable-icon.side-dock-ribbon-action {
+  flex: 0 0 32px !important;
+  margin-inline: auto !important;
+  border-radius: 9px !important;
+}
+
+/* Glass panels use the same 8px inset on every side. The root and right
+   stacks otherwise retain their full workspace height after margins, running
+   underneath the status bar and leaving visibly mismatched bottom termination. */
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-split.mod-root
+  > .workspace-tabs.mod-top,
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-split.mod-right-split {
+  height: calc(100% - (var(--glass-gap) * 2)) !important;
+  max-height: calc(100% - (var(--glass-gap) * 2)) !important;
+}
+
+/* Use the same single inset hairline as the editor. A real border plus the
+   shared inset shadow produced a doubled rim on the right sidebar. */
+body:not(.is-mobile).theme-dark
+  .workspace
+  > .workspace-split.mod-right-split {
+  border: 0 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(174, 211, 255, 0.10),
+    var(--glass-shadow) !important;
+}
