@@ -6,6 +6,7 @@ All notable changes to ONX Frost Glass are documented here.
 
 - Added a Windows installer helper that builds the theme, activates it when Obsidian is closed, and creates direct-to-vault desktop and Start menu shortcuts.
 - Added an ONX launcher icon and documented why the pre-vault Obsidian chooser cannot be styled by a community theme.
+- Restored the settings popout close button in Obsidian 1.15 while keeping its native click and keyboard behavior.
 
 ## 1.0.4 - 2026-11-29
 

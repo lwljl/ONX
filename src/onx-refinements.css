@@ -297,6 +297,40 @@ body:not(.is-mobile).theme-dark.is-hidden-frameless
   background: rgba(220, 83, 76, 0.20) !important;
 }
 
+/* 窗口控制图标交给 Obsidian 的原生 SVG。此前用伪元素重绘时，
+   当前 Electron 版本会在关闭按钮上只保留悬停底色，导致“×”消失。 */
+body:not(.is-mobile)
+  .titlebar
+  .titlebar-button-container.mod-right
+  .titlebar-button
+  > svg {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  color: rgba(205, 220, 238, 0.92) !important;
+  opacity: 1 !important;
+  stroke-width: 1.8;
+}
+
+body:not(.is-mobile)
+  .titlebar
+  .titlebar-button-container.mod-right
+  .titlebar-button::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+body:not(.is-mobile)
+  .titlebar
+  .titlebar-button-container.mod-right
+  .titlebar-button.mod-close:is(:hover, :focus-visible)
+  > svg {
+  color: #fff2ef !important;
+}
+
 /* 当前标签使用琥珀微光，避免蓝底与橙选中态互相竞争 */
 body:not(.is-mobile).theme-dark
   .workspace-tabs.mod-top
@@ -1325,6 +1359,64 @@ body.theme-dark .modal.mod-settings .installed-plugins-container .setting-item,
 body.theme-dark .modal .community-item {
   background-color: rgba(202, 225, 255, 0.035) !important;
   border-color: rgba(180, 215, 255, 0.12) !important;
+}
+
+/* Settings modal close control: current desktop builds use a standalone
+   popout with `.modal-header-button`, while older builds use
+   `.modal-close-button`. Obsidian hides both in popouts, so restore the native
+   control and draw its glyph locally to keep it legible in every build. */
+body.theme-dark
+  .modal.mod-settings
+  > :is(.modal-header-button, .modal-close-button),
+body.is-popout-modal.theme-dark
+  > .modal.mod-settings
+  > :is(.modal-header-button, .modal-close-button) {
+  position: absolute !important;
+  top: 10px !important;
+  inset-inline-end: 12px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  color: #b9c4d2 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 20 !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  > :is(.modal-header-button, .modal-close-button)
+  > :is(svg, .svg-icon) {
+  display: none !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  > :is(.modal-header-button, .modal-close-button)::before {
+  content: "\00d7" !important;
+  display: block !important;
+  color: currentColor !important;
+  font-family: var(--font-interface) !important;
+  font-size: 21px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  opacity: 1 !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  > :is(.modal-header-button, .modal-close-button):is(:hover, :focus-visible) {
+  color: #edf5ff !important;
+  border-color: rgba(180, 215, 255, 0.16) !important;
+  background: rgba(129, 195, 255, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
+  outline: 0 !important;
 }
 
 body.theme-dark .status-bar {
