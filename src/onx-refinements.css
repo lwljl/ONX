@@ -1,0 +1,1339 @@
+/* ==========================================================================
+   ONX 霜玻璃优化
+   目标：统一色彩语义、提升中文长文可读性、降低玻璃模糊开销。
+   设计原则：冷蓝贯穿环境、交互与焦点，保留少量状态色用于语义提示。
+   ========================================================================== */
+
+body.theme-dark:not(.is-mobile) {
+  /* 色彩 */
+  --text-normal: #e8eef7;
+  --text-muted: #b9c4d2;
+  --text-faint: #91a4b8;
+  --text-on-accent: #08131f;
+  --text-accent: #9dcfff;
+  --text-accent-hover: #c6e3ff;
+  --accent-h: 212;
+  --accent-s: 89%;
+  --accent-l: 68%;
+  --color-accent: #6fb5ff;
+  --color-accent-hsl: 212, 89%, 68%;
+  --color-accent-1: #9dcfff;
+  --color-accent-2: #c6e3ff;
+  --color-accent-3: #498fd8;
+  --color-accent-dark: #6fb5ff;
+  --color-accent-1-dark: #9dcfff;
+  --color-accent-2-dark: #c6e3ff;
+  --color-accent-3-dark: #498fd8;
+  --interactive-accent: #6fb5ff;
+  --interactive-accent-hover: #9dcfff;
+  --interactive-accent-hsl: 212, 89%, 68%;
+
+  /* 状态色与交互色分开：警告使用更偏黄的色相，错误保留足够亮度 */
+  --color-red-rgb: 255, 140, 151;
+  --color-red: #ff8c97;
+  --color-orange-rgb: 244, 199, 104;
+  --color-orange: #f4c768;
+  --color-green-rgb: 128, 219, 140;
+  --color-green: #80db8c;
+  --color-cyan-rgb: 140, 226, 230;
+  --color-cyan: #8ce2e6;
+  --color-blue-rgb: 146, 199, 247;
+  --color-blue: #92c7f7;
+  --color-purple-rgb: 210, 171, 255;
+  --color-purple: #d2abff;
+  --color-pink-rgb: 246, 188, 223;
+  --color-pink: #f6bcdf;
+  --text-selection: rgba(92, 166, 255, 0.30);
+
+  /* 表面与边界 */
+  --background-primary: #0e1621;
+  --background-primary-alt: #111b28;
+  --background-secondary: #0b131e;
+  --background-secondary-alt: #101a27;
+  --background-tertiary: #142131;
+  --divider-color: rgba(174, 211, 255, 0.13);
+  --background-modifier-border: rgba(174, 211, 255, 0.14);
+  --background-modifier-border-hover: rgba(129, 195, 255, 0.28);
+  --background-modifier-border-focus: rgba(129, 195, 255, 0.58);
+  --background-modifier-hover: rgba(129, 195, 255, 0.08);
+  --background-modifier-active-hover: rgba(129, 195, 255, 0.13);
+  --text-highlight-bg: rgba(111, 181, 255, 0.24);
+  --text-highlight-bg-active: rgba(111, 181, 255, 0.34);
+  --line-active-bg: rgba(92, 166, 255, 0.08);
+
+  /* 玻璃：提高底色实体度，避免内容在复杂壁纸上失去对比 */
+  --glass-gap: 8px;
+  --onx-inner-gap: 4px;
+  --onx-sidebar-gap: 8px;
+  --glass-radius: 16px;
+  --glass-blur: blur(18px) saturate(1.18);
+  --glass-tint: rgba(10, 17, 27, 0.82);
+  --glass-tint-root: rgba(8, 14, 22, 0.91);
+  --glass-hi: rgba(214, 235, 255, 0.065);
+  --glass-edge-top: rgba(174, 211, 255, 0.24);
+  --glass-edge-mid: rgba(255, 255, 255, 0.075);
+  --glass-edge-bottom: rgba(255, 255, 255, 0.045);
+  --glass-card: rgba(232, 237, 244, 0.055);
+  --glass-shadow:
+    0 20px 52px -30px rgba(0, 0, 0, 0.82),
+    0 5px 18px -12px rgba(0, 0, 0, 0.48);
+  --ui-accent-soft: rgba(92, 166, 255, 0.14);
+
+  /* 浮层用更实的表面，保证命令面板和菜单中的数据可读 */
+  --menu-background: rgba(15, 23, 34, 0.91);
+  --prompt-background: rgba(15, 23, 34, 0.93);
+  --suggestion-background: rgba(15, 23, 34, 0.92);
+  --notice-background: rgba(15, 23, 34, 0.95);
+  --tooltip-background: rgba(19, 28, 40, 0.97);
+  --ui-glass-strong: rgba(18, 27, 40, 0.85);
+  --ui-glass: rgba(16, 25, 37, 0.78);
+  --ui-glass-soft: rgba(25, 36, 50, 0.60);
+  --ui-line: rgba(180, 215, 255, 0.14);
+  --ui-line-strong: rgba(180, 215, 255, 0.22);
+  --ui-fill-faint: rgba(214, 235, 255, 0.014);
+  --ui-fill-soft: rgba(214, 235, 255, 0.05);
+  --ui-fill-hover: rgba(129, 195, 255, 0.08);
+  --ui-fill-strong: rgba(129, 195, 255, 0.13);
+  --on-border-dark: #b9c4d2;
+
+  /* 长文排版 */
+  --font-text-size: 16px;
+  --line-height-normal: 1.66;
+  --line-height-tight: 1.28;
+  --line-height-customize: 1.66;
+  --p-spacing: 0.88em;
+  --file-line-width: 48rem;
+  --h1-size: 2.05em;
+  --h2-size: 1.55em;
+  --h3-size: 1.28em;
+  --h4-size: 1.12em;
+  --h5-size: 1.02em;
+  --h6-size: 0.96em;
+  --h1-line-height: 1.18;
+  --h2-line-height: 1.24;
+  --h3-line-height: 1.32;
+  --h4-line-height: 1.4;
+  --h1-weight: 720;
+  --h2-weight: 680;
+  --h3-weight: 640;
+
+  /* 标题色列由六色收敛为雾蓝主色 + 冷辅助色 */
+  --h1-accent-color: #6fb5ff;
+  --h2-accent-color: #6fb5ff;
+  --h3-accent-color: #82b9c7;
+  --h4-accent-color: #82b9c7;
+  --h5-accent-color: #91a8bd;
+  --h6-accent-color: #91a8bd;
+
+  /* 代码与表格 */
+  --code-size: 0.875em;
+  --cb-fill: rgba(8, 13, 20, 0.78);
+  --cb-fill-soft: rgba(255, 255, 255, 0.035);
+  --cb-line: rgba(180, 215, 255, 0.14);
+  --cb-line-hover: rgba(129, 195, 255, 0.30);
+  --inline-code-fill: rgba(92, 166, 255, 0.105);
+  --inline-code-line: rgba(129, 195, 255, 0.22);
+  --table-header-background-dark: rgba(92, 166, 255, 0.085) !important;
+  --table-border-color: rgba(180, 215, 255, 0.13) !important;
+  --table-header-border-color: rgba(180, 215, 255, 0.19) !important;
+  --table-row-alt-background: rgba(255, 255, 255, 0.018) !important;
+  --table-row-background-hover: rgba(92, 166, 255, 0.06) !important;
+
+  /* 滚动条与勾选态 */
+  --scrollbar-thumb-bg: rgba(203, 222, 245, 0.24);
+  --scrollbar-active-thumb-bg: rgba(129, 195, 255, 0.45);
+  --checkbox-color: #5ca8f3;
+  --checkbox-color-hover: #9dcfff;
+  --checkbox-border-color: rgba(200, 219, 241, 0.34);
+  --checkbox-border-color-hover: rgba(129, 195, 255, 0.72);
+}
+
+/* 本地生成的深色渐变替代 Style Settings 中的外链壁纸 */
+body.theme-dark:not(.is-mobile):has(> .app-container) {
+  background:
+    radial-gradient(72% 56% at 5% -6%,
+      rgba(66, 112, 158, 0.30) 0%,
+      rgba(66, 112, 158, 0) 70%),
+    radial-gradient(46% 48% at 104% 78%,
+      rgba(58, 120, 185, 0.15) 0%,
+      rgba(58, 120, 185, 0) 74%),
+    linear-gradient(155deg, #091019 0%, #0d1622 54%, #142234 100%) !important;
+  background-attachment: fixed !important;
+  background-blend-mode: normal !important;
+}
+
+/* 让所有强调色派生变量使用统一的霜蓝色 */
+body.theme-dark.accent-color-override-dark:not(.is-mobile) {
+  --accent-dark-h: 212 !important;
+  --accent-dark-s: 89% !important;
+  --accent-dark-l: 68% !important;
+  --accent-h: 212 !important;
+  --accent-s: 89% !important;
+  --accent-l: 68% !important;
+}
+
+/* 保留 8px 安全留白，让右侧玻璃不贴死窗口边缘 */
+body:not(.is-mobile).theme-dark .workspace {
+  margin-right: var(--glass-gap) !important;
+}
+
+body:not(.is-mobile).theme-dark .workspace-leaf-content > .view-content {
+  box-sizing: border-box;
+  padding: var(--onx-inner-gap) !important;
+}
+
+/* 左侧文件面板单独增加一档留白，避免文件树与面板边缘过近 */
+body:not(.is-mobile).theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  .workspace-leaf-content
+  > .view-content {
+  padding: var(--onx-sidebar-gap) !important;
+}
+
+/* 左侧面板与 ribbon、主编辑区之间使用相同的 8px 间距 */
+body:not(.is-mobile).theme-dark .workspace-split.mod-left-split,
+body:not(.is-mobile).theme-dark
+  .workspace.is-left-sidedock-open
+  .workspace-split.mod-horizontal.mod-left-split {
+  margin-left: var(--glass-gap) !important;
+  margin-right: var(--glass-gap) !important;
+}
+
+/* 右侧玻璃恢复圆角，与左侧视觉重量保持一致 */
+body:not(.is-mobile).theme-dark:is(.card-layout-open-dark, :not(.card-layout-open-dark))
+  .workspace
+  .workspace-split.mod-right-split,
+body:not(.is-mobile).theme-dark
+  .workspace.is-right-sidedock-open
+  .workspace-split.mod-horizontal.mod-right-split {
+  margin-right: 0 !important;
+  border-top-right-radius: var(--glass-radius) !important;
+  border-bottom-right-radius: var(--glass-radius) !important;
+}
+
+/* 主玻璃板：减少模糊半径，边缘改由细线稳定轮廓 */
+body:not(.is-mobile).theme-dark .workspace-split.mod-root .workspace-tabs.mod-top,
+body:not(.is-mobile).theme-dark .workspace-split.mod-left-split,
+body:not(.is-mobile).theme-dark .workspace-split.mod-right-split,
+body:not(.is-mobile).theme-dark .workspace-ribbon.mod-left {
+  backdrop-filter: var(--glass-blur) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(174, 211, 255, 0.10),
+    var(--glass-shadow) !important;
+}
+
+/* 窗口控件：收成独立的小胶囊，避免与右侧标签栏和计数列混在一起 */
+body:not(.is-mobile).theme-dark.is-hidden-frameless:not(.is-fullscreen) {
+  --frame-right-space: 105px !important;
+}
+
+body:not(.is-mobile).theme-dark.is-hidden-frameless
+  .titlebar
+  .titlebar-button-container.mod-right {
+  top: calc(var(--glass-gap) + 6px) !important;
+  right: 17px !important;
+  width: 86px !important;
+  height: 30px !important;
+  padding: 2px !important;
+  gap: 2px !important;
+  align-items: center;
+  border-radius: 9px;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body:not(.is-mobile).theme-dark.is-hidden-frameless
+  .titlebar
+  .titlebar-button-container.mod-right::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 7px;
+  width: 1px;
+  height: 16px;
+  background: rgba(180, 215, 255, 0.10);
+}
+
+body:not(.is-mobile).theme-dark.is-hidden-frameless
+  .titlebar
+  .titlebar-button-container.mod-right
+  .titlebar-button {
+  flex: 0 0 26px !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+  border-radius: 7px !important;
+  color: rgba(185, 198, 214, 0.82) !important;
+  background: transparent !important;
+}
+
+body:not(.is-mobile).theme-dark.is-hidden-frameless
+  .titlebar
+  .titlebar-button-container.mod-right
+  .titlebar-button
+  svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.7;
+}
+
+body:not(.is-mobile).theme-dark.is-hidden-frameless
+  .titlebar
+  .titlebar-button-container.mod-right
+  .titlebar-button:hover {
+  color: var(--text-normal) !important;
+  background: rgba(129, 195, 255, 0.12) !important;
+}
+
+body:not(.is-mobile).theme-dark.is-hidden-frameless
+  .titlebar
+  .titlebar-button-container.mod-right
+  .titlebar-button.mod-close:hover {
+  color: #ffd8d2 !important;
+  background: rgba(220, 83, 76, 0.20) !important;
+}
+
+/* 当前标签使用琥珀微光，避免蓝底与橙选中态互相竞争 */
+body:not(.is-mobile).theme-dark
+  .workspace-tabs.mod-top
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner {
+  background:
+    linear-gradient(180deg, rgba(255, 241, 225, 0.13), rgba(255, 241, 225, 0.035)),
+    linear-gradient(180deg, rgba(92, 166, 255, 0.24), rgba(92, 166, 255, 0.07)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 230, 0.22),
+    inset 0 0 0 1px rgba(129, 195, 255, 0.10),
+    0 4px 12px -8px rgba(0, 0, 0, 0.60) !important;
+}
+
+/* 侧栏标签：非当前项降噪，当前项建立清晰焦点 */
+body:not(.is-mobile).theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  .workspace-tab-header
+  .workspace-tab-header-inner {
+  color: var(--text-faint) !important;
+  opacity: 0.72;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    opacity 140ms ease;
+}
+
+body:not(.is-mobile).theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  .workspace-tab-header:not(.is-active):hover
+  .workspace-tab-header-inner {
+  color: var(--text-muted) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  opacity: 1;
+}
+
+body:not(.is-mobile).theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner {
+  color: var(--text-normal) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  box-shadow:
+    inset 0 -2px 0 #6fb5ff !important;
+  opacity: 1;
+}
+
+body:not(.is-mobile).theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner-icon {
+  color: #f5f9ff !important;
+}
+
+/* 右侧上下分栏：给第二个面板顶部加一条稳定、克制的细线 */
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-right-split
+  > .workspace-tabs:not(:first-child)
+  > .workspace-tab-header-container {
+  border-top: 1px solid rgba(180, 215, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+/* 计数是信息而不是装饰，使用次级文字而非最低层级文字 */
+.workspace-leaf-content .tree-item-flair {
+  color: var(--text-muted) !important;
+  opacity: 0.92;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 文件树选中态：同一个琥珀色语义，不再另起蓝色 */
+.theme-dark .nav-file-title.is-active:not(.is-being-dragged),
+.theme-dark .nav-folder-title.is-active:not(.is-being-dragged) {
+  --background-activated-file-dark: rgba(92, 166, 255, 0.11) !important;
+  --color-activated-file-dark: var(--text-normal) !important;
+  --border-radius-activated-file-dark: 8px !important;
+  --shadow-activated-file-dark: inset 3px 0 0 #6fb5ff !important;
+}
+
+/* 键盘焦点：满足清晰可见的 2px 焦点轮廓 */
+body.theme-dark:not(.is-mobile)
+  :is(button, .clickable-icon, .menu-item, .workspace-tab-header, .nav-file-title, .nav-folder-title, .tree-item-self, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid rgba(129, 195, 255, 0.88) !important;
+  outline-offset: 2px !important;
+}
+
+/* 正文节奏与可读行长 */
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-scroller {
+  line-height: var(--line-height-customize) !important;
+}
+
+.markdown-preview-view .markdown-preview-sizer {
+  max-width: var(--file-line-width);
+  margin-inline: auto;
+}
+
+.markdown-rendered p,
+.markdown-preview-view p {
+  margin-block: 0.72em;
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-preview-view :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: -0.012em;
+}
+
+.inline-title {
+  letter-spacing: -0.02em;
+  border-bottom-color: rgba(180, 215, 255, 0.12) !important;
+}
+
+/* 代码块用更实的表面，长代码可读性优先于透视效果 */
+.markdown-rendered pre {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012)),
+    rgba(8, 13, 21, 0.86) !important;
+  border-color: rgba(180, 215, 255, 0.15) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 26px -22px rgba(0, 0, 0, 0.85) !important;
+}
+
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock)
+  span.cm-inline-code:not(.cm-formatting) {
+  color: #a9d4ff !important;
+}
+
+/* 链接与选区：使用同一个霜蓝交互色 */
+.markdown-rendered a {
+  text-decoration-color: rgba(129, 195, 255, 0.52) !important;
+  text-underline-offset: 3px;
+}
+
+/* 设置页导航与输入焦点沿用同一强调色 */
+.modal.mod-settings .vertical-tab-nav-item.is-active {
+  background:
+    linear-gradient(90deg, rgba(92, 166, 255, 0.18), rgba(218, 235, 255, 0.055)) !important;
+  box-shadow: inset 3px 0 0 var(--color-accent) !important;
+}
+
+.modal.mod-settings .vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon {
+  color: var(--color-accent) !important;
+}
+
+.modal.mod-settings input:focus,
+.modal.mod-settings textarea:focus,
+.modal.mod-settings select.dropdown:focus {
+  border-color: rgba(129, 195, 255, 0.42) !important;
+  box-shadow: 0 0 0 2px rgba(92, 166, 255, 0.18) !important;
+}
+
+/* 设置弹窗沿用主界面的深蓝玻璃，不再使用独立的酒红渐变 */
+body.theme-dark .modal-bg {
+  background-color: rgba(5, 10, 17, 0.66) !important;
+  backdrop-filter: blur(5px) saturate(0.92);
+  -webkit-backdrop-filter: blur(5px) saturate(0.92);
+}
+
+body.theme-dark .modal.mod-settings {
+  --modal-background: rgba(10, 17, 27, 0.94);
+  --modal-radius: 16px;
+  --modal-border-width: 1px;
+  --modal-border-color: rgba(180, 215, 255, 0.12);
+  --modal-sidebar-background: rgba(7, 13, 21, 0.42);
+  --settings-background: var(--modal-background);
+  --setting-items-background: rgba(222, 233, 243, 0.038);
+  --setting-items-border-color: rgba(180, 215, 255, 0.11);
+  --setting-items-divider-color: rgba(180, 215, 255, 0.075);
+  --modal-shadow:
+    0 36px 90px -38px rgba(0, 0, 0, 0.92),
+    0 10px 30px -14px rgba(0, 0, 0, 0.60);
+  background:
+    radial-gradient(62% 56% at 102% 104%,
+      rgba(58, 120, 185, 0.11) 0%,
+      rgba(58, 120, 185, 0) 72%),
+    radial-gradient(54% 48% at 0% 0%,
+      rgba(66, 112, 158, 0.19) 0%,
+      rgba(66, 112, 158, 0) 72%),
+    linear-gradient(155deg, #0c1521 0%, #0f1a28 55%, #122236 100%) !important;
+  border-color: var(--modal-border-color) !important;
+  box-shadow: var(--modal-shadow) !important;
+  backdrop-filter: blur(18px) saturate(1.14) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.14) !important;
+}
+
+body.theme-dark .modal.mod-settings::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(92, 166, 255, 0.24),
+    transparent
+  ) !important;
+}
+
+body.theme-dark .modal.mod-settings .vertical-tab-header {
+  background:
+    linear-gradient(180deg, rgba(8, 14, 22, 0.72), rgba(8, 14, 22, 0.34)) !important;
+  border-inline-end: 1px solid rgba(180, 215, 255, 0.10) !important;
+}
+
+body.theme-dark .modal.mod-settings .setting-search-container,
+body.theme-dark .modal.mod-settings .setting-search-container:focus-within {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 12px 12px 10px !important;
+}
+
+body.theme-dark .modal.mod-settings .setting-search-container .search-input-container {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 42px !important;
+  padding: 0 12px !important;
+  background: rgba(222, 233, 243, 0.045) !important;
+  border: 1px solid rgba(180, 215, 255, 0.14) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container:is(:focus-within, .is-active) {
+  border-color: rgba(129, 195, 255, 0.72) !important;
+  box-shadow: 0 0 0 2px rgba(92, 166, 255, 0.22) !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container
+  :is(input, input:focus, input:focus-visible) {
+  width: 100% !important;
+  min-height: 40px !important;
+  padding-block: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+body.theme-dark .modal.mod-settings .setting-group:not(.mod-list) .setting-items,
+body.theme-dark .modal.mod-settings .setting-group.mod-list .setting-item:not(.setting-item-heading) {
+  background:
+    linear-gradient(180deg, rgba(222, 233, 243, 0.035), rgba(222, 233, 243, 0.015)) !important;
+  border-color: var(--setting-items-border-color) !important;
+}
+
+body.theme-dark .modal.mod-settings .checkbox-container.is-enabled {
+  background: linear-gradient(180deg, #9dcfff 0%, #6fb5ff 55%, #2d74c4 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 10px rgba(92, 166, 255, 0.20) !important;
+}
+
+body.theme-dark ::selection {
+  background: rgba(92, 166, 255, 0.30) !important;
+  color: var(--text-normal) !important;
+}
+
+/* 表格行高与悬停反馈 */
+.markdown-rendered :is(th, td) {
+  padding-block: 0.54em !important;
+}
+
+.markdown-rendered tbody tr:hover {
+  background: rgba(92, 166, 255, 0.055) !important;
+}
+
+/* Callout 标题更清楚，同时保留各语义类型的原有色相 */
+.callout {
+  border-color: rgba(180, 215, 255, 0.13);
+}
+
+.callout-title {
+  font-weight: 650;
+  letter-spacing: 0.005em;
+}
+
+/* 滚动条更可见，但仍保持低干扰 */
+body.theme-dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body.theme-dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(200, 219, 241, 0.24) !important;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+body.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(129, 195, 255, 0.45) !important;
+}
+
+/* 右键菜单：沿用深海蓝玻璃表面，危险操作保留红色语义 */
+body:not(.is-mobile).theme-dark .menu {
+  --menu-background: rgba(11, 20, 33, 0.95);
+  --menu-border-color: rgba(180, 215, 255, 0.16);
+  --menu-border-width: 1px;
+  --menu-radius: 12px;
+  --menu-backdrop-filter: blur(18px) saturate(1.12);
+  color: var(--text-normal) !important;
+  background:
+    radial-gradient(90% 72% at 102% 104%,
+      rgba(58, 120, 185, 0.10) 0%,
+      rgba(58, 120, 185, 0) 72%),
+    linear-gradient(180deg, rgba(214, 235, 255, 0.055), transparent 34%),
+    linear-gradient(165deg, rgba(15, 27, 43, 0.97), rgba(8, 16, 27, 0.96)) !important;
+  border: 1px solid var(--menu-border-color) !important;
+  border-radius: var(--menu-radius) !important;
+  box-shadow:
+    0 24px 56px -30px rgba(0, 0, 0, 0.94),
+    0 8px 20px -12px rgba(0, 0, 0, 0.70),
+    inset 0 1px 0 rgba(255, 241, 225, 0.10) !important;
+  backdrop-filter: var(--menu-backdrop-filter) !important;
+  -webkit-backdrop-filter: var(--menu-backdrop-filter) !important;
+}
+
+body:not(.is-mobile).theme-dark .menu .menu-item {
+  color: var(--text-normal) !important;
+  border-radius: 7px !important;
+}
+
+body:not(.is-mobile).theme-dark .menu .menu-item-icon {
+  color: #b9c4d2 !important;
+  transition: color 100ms ease;
+}
+
+body:not(.is-mobile).theme-dark
+  .menu
+  .menu-item:not(.is-label):not(.is-disabled):is(:hover, .selected) {
+  color: #f5f9ff !important;
+  background-color: rgba(92, 166, 255, 0.12) !important;
+  box-shadow: inset 2px 0 0 rgba(129, 195, 255, 0.88) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .menu
+  .menu-item:not(.is-label):not(.is-disabled):is(:hover, .selected)
+  .menu-item-icon,
+body:not(.is-mobile).theme-dark
+  .menu
+  .menu-item:not(.is-label):not(.is-disabled):is(:hover, .selected)
+  .menu-item-arrow {
+  color: #9dcfff !important;
+}
+
+body:not(.is-mobile).theme-dark .menu .menu-item.is-disabled {
+  color: var(--text-faint) !important;
+  opacity: 0.45;
+  cursor: default;
+}
+
+body:not(.is-mobile).theme-dark .menu .menu-item-arrow {
+  color: var(--text-faint) !important;
+}
+
+body:not(.is-mobile).theme-dark .menu .menu-separator {
+  margin-inline: 6px;
+  border-bottom-color: rgba(180, 215, 255, 0.13) !important;
+  opacity: 1;
+}
+
+body:not(.is-mobile).theme-dark .menu .menu-item:focus-visible {
+  outline: 2px solid rgba(129, 195, 255, 0.88) !important;
+  outline-offset: -2px !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .menu
+  .menu-item.is-warning:not(.is-disabled) {
+  color: var(--color-red, #ff8c97) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .menu
+  .menu-item.is-warning:not(.is-disabled)
+  .menu-item-icon {
+  color: var(--color-red, #ff8c97) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .menu
+  .menu-item.is-warning:not(.is-disabled):is(:hover, .selected) {
+  color: #ffb0b8 !important;
+  background-color: rgba(255, 140, 151, 0.10) !important;
+  box-shadow: inset 2px 0 0 rgba(255, 140, 151, 0.80) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .menu
+  .menu-item.is-warning:not(.is-disabled):is(:hover, .selected)
+  .menu-item-icon {
+  color: #ffb0b8 !important;
+}
+
+/* 小窗口下压缩玻璃间隔，给内容留出更多宽度 */
+@media (max-width: 900px) {
+  body.theme-dark:not(.is-mobile) {
+    --glass-gap: 6px;
+    --glass-radius: 12px;
+    --file-line-width: 100%;
+  }
+}
+
+/* 尊重系统减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 设置搜索框：舒展的 48px 触控高度，保留足够图标与文字呼吸空间 */
+body.theme-dark .modal.mod-settings .setting-search-container {
+  padding: 14px 14px 12px !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container {
+  width: 100% !important;
+  min-height: 48px !important;
+  padding: 0 14px !important;
+  gap: 10px;
+  background:
+    linear-gradient(180deg, rgba(142, 194, 255, 0.075), rgba(16, 28, 43, 0.48)) !important;
+  border: 1px solid rgba(174, 211, 255, 0.20) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container
+  > svg.svg-icon {
+  width: 18px !important;
+  height: 18px !important;
+  color: #9cc2e7 !important;
+  opacity: 0.92;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container
+  :is(input, input:focus, input:focus-visible) {
+  min-height: 46px !important;
+  padding-inline: 34px 12px !important;
+  font-size: 14.5px !important;
+  line-height: 1.45 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container
+  input::placeholder {
+  color: #8ea9c3 !important;
+  opacity: 1;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container:is(:focus-within, .is-active) {
+  border-color: rgba(111, 181, 255, 0.68) !important;
+  background:
+    linear-gradient(180deg, rgba(142, 194, 255, 0.10), rgba(16, 28, 43, 0.54)) !important;
+  box-shadow:
+    0 0 0 3px rgba(76, 151, 240, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.075) !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container
+  .search-input-clear-button {
+  inset-inline-end: 8px !important;
+}
+
+/* ==========================================================================
+   FINAL COLD SURFACE PASS
+   The base theme still contains a few warm fallbacks. These selectors are
+   intentionally last so the installed theme has one coherent frost-blue
+   surface system for settings, the command palette, tabs, and status bar.
+   ========================================================================== */
+
+body.theme-dark:not(.is-mobile) {
+  --ui-fill-faint: rgba(202, 225, 255, 0.018);
+  --ui-fill-soft: rgba(202, 225, 255, 0.052);
+  --ui-fill-hover: rgba(129, 195, 255, 0.085);
+  --ui-fill-strong: rgba(129, 195, 255, 0.14);
+  --ui-accent-soft: rgba(92, 166, 255, 0.14);
+  --ui-line: rgba(180, 215, 255, 0.13);
+  --ui-line-strong: rgba(180, 215, 255, 0.21);
+  --ui-glass: rgba(15, 25, 38, 0.86);
+  --ui-glass-strong: rgba(12, 21, 33, 0.94);
+  --ui-glass-soft: rgba(23, 36, 52, 0.68);
+}
+
+body.theme-dark .search-input-container:focus-within {
+  border-color: rgba(111, 181, 255, 0.68) !important;
+  box-shadow: 0 0 0 2px rgba(76, 151, 240, 0.18) !important;
+}
+
+body.theme-dark
+  :is(
+    button,
+    .clickable-icon,
+    .menu-item,
+    .workspace-tab-header,
+    .nav-file-title,
+    .nav-folder-title,
+    .tree-item-self,
+    input,
+    textarea,
+    select,
+    [tabindex]
+  ):focus-visible {
+  outline: 2px solid rgba(111, 181, 255, 0.88) !important;
+  outline-offset: 2px !important;
+}
+
+/* Command palette: deep-blue glass instead of the old warm translucent shell. */
+body.theme-dark .prompt {
+  --prompt-background: rgba(12, 21, 33, 0.96);
+  color: var(--text-normal) !important;
+  background:
+    radial-gradient(
+      80% 80% at 100% 0%,
+      rgba(65, 137, 210, 0.16) 0%,
+      rgba(65, 137, 210, 0) 66%
+    ),
+    linear-gradient(180deg, rgba(214, 235, 255, 0.055), transparent 22%),
+    linear-gradient(155deg, rgba(14, 26, 42, 0.98), rgba(8, 16, 27, 0.97)) !important;
+  border: 1px solid rgba(180, 215, 255, 0.17) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 28px 72px -34px rgba(0, 0, 0, 0.94),
+    0 9px 26px -14px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(214, 235, 255, 0.08) !important;
+  backdrop-filter: blur(20px) saturate(1.14) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.14) !important;
+  overflow: hidden;
+}
+
+body.theme-dark .prompt > div:has(> input.prompt-input) {
+  background: linear-gradient(
+    180deg,
+    rgba(142, 194, 255, 0.045),
+    rgba(142, 194, 255, 0.012)
+  ) !important;
+  border-bottom: 1px solid rgba(111, 181, 255, 0.30) !important;
+  box-shadow: inset 0 -1px 0 rgba(4, 10, 18, 0.45);
+}
+
+body.theme-dark input.prompt-input {
+  color: #edf5ff !important;
+  caret-color: #8cc8ff !important;
+}
+
+body.theme-dark input.prompt-input::placeholder {
+  color: #8ea9c3 !important;
+  opacity: 1;
+}
+
+body.theme-dark .prompt-results .suggestion-item {
+  color: var(--text-muted) !important;
+  transition:
+    color 120ms ease,
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+body.theme-dark .prompt-results .suggestion-item:not(.is-selected):hover,
+body.theme-dark .suggestion-item:not(.is-selected):hover {
+  color: var(--text-normal) !important;
+  background-color: rgba(129, 195, 255, 0.07) !important;
+}
+
+body.theme-dark .prompt-results .suggestion-item.is-selected,
+body.theme-dark .suggestion-item.is-selected {
+  color: #f4f9ff !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(92, 166, 255, 0.21),
+      rgba(92, 166, 255, 0.075)
+    ) !important;
+  box-shadow: inset 3px 0 0 #6fb5ff !important;
+}
+
+body.theme-dark .prompt .prompt-instructions {
+  color: var(--text-faint) !important;
+  border-top-color: rgba(180, 215, 255, 0.11) !important;
+}
+
+/* Settings: all surfaces, navigation, controls, and cards use the same palette. */
+body.theme-dark .modal-bg {
+  background-color: rgba(4, 9, 16, 0.70) !important;
+  backdrop-filter: blur(7px) saturate(0.96) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(0.96) !important;
+}
+
+body.theme-dark .modal.mod-settings {
+  --modal-background: rgba(9, 17, 28, 0.96);
+  --modal-radius: 16px;
+  --modal-border-width: 1px;
+  --modal-border-color: rgba(180, 215, 255, 0.16);
+  --modal-sidebar-background: rgba(6, 12, 20, 0.48);
+  --settings-background: var(--modal-background);
+  --setting-items-background: rgba(202, 225, 255, 0.035);
+  --setting-items-border-width: 1px;
+  --setting-items-border-color: rgba(180, 215, 255, 0.12);
+  --setting-items-divider-width: 1px;
+  --setting-items-divider-color: rgba(180, 215, 255, 0.085);
+  --setting-items-radius: 12px;
+  --modal-shadow:
+    0 38px 96px -38px rgba(0, 0, 0, 0.94),
+    0 10px 30px -14px rgba(0, 0, 0, 0.64);
+  background:
+    radial-gradient(
+      62% 56% at 102% 104%,
+      rgba(58, 120, 185, 0.13) 0%,
+      rgba(58, 120, 185, 0) 72%
+    ),
+    radial-gradient(
+      54% 48% at 0% 0%,
+      rgba(66, 112, 158, 0.20) 0%,
+      rgba(66, 112, 158, 0) 72%
+    ),
+    linear-gradient(155deg, #0b1420 0%, #0e1927 55%, #112237 100%) !important;
+  border-color: rgba(180, 215, 255, 0.16) !important;
+  box-shadow: var(--modal-shadow) !important;
+  backdrop-filter: blur(20px) saturate(1.16) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.16) !important;
+}
+
+body.theme-dark .modal.mod-settings::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(111, 181, 255, 0.31),
+    transparent
+  ) !important;
+}
+
+body.theme-dark .modal.mod-settings .vertical-tab-header {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 14, 23, 0.72),
+    rgba(7, 14, 23, 0.34)
+  ) !important;
+  border-inline-end-color: rgba(180, 215, 255, 0.11) !important;
+}
+
+body.theme-dark .modal.mod-settings .vertical-tab-nav-item.is-active {
+  color: #f4f9ff !important;
+  background: linear-gradient(
+    90deg,
+    rgba(92, 166, 255, 0.20),
+    rgba(202, 225, 255, 0.045)
+  ) !important;
+  box-shadow: inset 3px 0 0 #6fb5ff !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .vertical-tab-nav-item.is-active
+  .vertical-tab-nav-item-icon {
+  color: #8cc8ff !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container {
+  min-height: 48px !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(142, 194, 255, 0.075),
+      rgba(16, 28, 43, 0.48)
+    ) !important;
+  border-color: rgba(174, 211, 255, 0.20) !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container:is(:focus-within, .is-active) {
+  border-color: rgba(111, 181, 255, 0.68) !important;
+  box-shadow:
+    0 0 0 3px rgba(76, 151, 240, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.075) !important;
+}
+
+body.theme-dark .modal.mod-settings button:not(.clickable-icon),
+body.theme-dark .modal.mod-settings .setting-item-control button {
+  color: var(--text-normal) !important;
+  background-color: rgba(202, 225, 255, 0.055) !important;
+  border-color: rgba(180, 215, 255, 0.12) !important;
+}
+
+body.theme-dark .modal.mod-settings button:not(.clickable-icon):hover,
+body.theme-dark .modal.mod-settings .setting-item-control button:hover {
+  background-color: rgba(129, 195, 255, 0.12) !important;
+  border-color: rgba(129, 195, 255, 0.25) !important;
+}
+
+body.theme-dark .modal.mod-settings button.mod-cta {
+  color: #07111d !important;
+  background-color: #6fb5ff !important;
+}
+
+body.theme-dark .modal.mod-settings button.mod-cta:hover {
+  color: #07111d !important;
+  background-color: #9dcfff !important;
+}
+
+body.theme-dark .modal.mod-settings select.dropdown,
+body.theme-dark .modal.mod-settings .dropdown {
+  color: var(--text-normal) !important;
+  background-color: rgba(202, 225, 255, 0.055) !important;
+  border-color: rgba(180, 215, 255, 0.13) !important;
+}
+
+body.theme-dark .modal.mod-settings .checkbox-container {
+  background-color: rgba(202, 225, 255, 0.13) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(180, 215, 255, 0.10) !important;
+}
+
+body.theme-dark .modal.mod-settings .checkbox-container.is-enabled {
+  background: linear-gradient(180deg, #9dcfff 0%, #6fb5ff 52%, #2d74c4 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 0 12px rgba(92, 166, 255, 0.24) !important;
+}
+
+body.theme-dark .modal.mod-settings .checkbox-container:after {
+  background-color: #eff7ff !important;
+}
+
+body.theme-dark .modal.mod-settings .setting-item.mod-navigable:hover,
+body.theme-dark .modal.mod-settings .setting-item.mod-action:hover {
+  background-color: rgba(129, 195, 255, 0.055) !important;
+}
+
+body.theme-dark .modal.mod-settings .setting-item:has(button.mod-cta) {
+  background:
+    linear-gradient(180deg, rgba(92, 166, 255, 0.105), rgba(92, 166, 255, 0.03)),
+    var(--setting-items-background) !important;
+  border-color: rgba(111, 181, 255, 0.23) !important;
+}
+
+body.theme-dark .modal.mod-settings .setting-group:not(.mod-list) .setting-items,
+body.theme-dark
+  .modal.mod-settings
+  .setting-group.mod-list
+  .setting-item:not(.setting-item-heading) {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(202, 225, 255, 0.034),
+      rgba(202, 225, 255, 0.012)
+    ) !important;
+  border-color: rgba(180, 215, 255, 0.11) !important;
+}
+
+/* Tabs and status bar: remove the final warm tab edge and brown-tinted strips. */
+body.theme-dark
+  .workspace-tabs.mod-top
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner {
+  color: var(--text-normal) !important;
+  background:
+    linear-gradient(180deg, rgba(214, 235, 255, 0.12), rgba(214, 235, 255, 0.03)),
+    linear-gradient(180deg, rgba(92, 166, 255, 0.22), rgba(92, 166, 255, 0.065)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(214, 235, 255, 0.19),
+    inset 0 -2px 0 #6fb5ff,
+    inset 0 0 0 1px rgba(129, 195, 255, 0.09),
+    0 4px 12px -8px rgba(0, 0, 0, 0.62) !important;
+}
+
+body.theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner {
+  color: var(--text-normal) !important;
+  background: rgba(202, 225, 255, 0.055) !important;
+  box-shadow: inset 0 -2px 0 #6fb5ff !important;
+}
+
+body.theme-dark .workspace-tab-header-container {
+  border-bottom-color: rgba(180, 215, 255, 0.11) !important;
+}
+
+body.theme-dark .status-bar {
+  color: var(--text-faint) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 23, 36, 0.05),
+    rgba(13, 23, 36, 0.42)
+  ) !important;
+  border-top-color: rgba(180, 215, 255, 0.10) !important;
+  backdrop-filter: blur(16px) saturate(1.28) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.28) !important;
+}
+
+body.theme-dark .status-bar-item.mod-clickable:hover {
+  color: var(--text-normal) !important;
+  background-color: rgba(129, 195, 255, 0.08) !important;
+}
+
+/* ==========================================================================
+   RELEASE SURFACE LOCK
+   Keep the default installation cold even when the upstream Border fallbacks
+   are still present, and leave semantic warning/destructive colors intact.
+   ========================================================================== */
+
+body.theme-dark {
+  color-scheme: dark;
+  --accent-h: 212 !important;
+  --accent-s: 89% !important;
+  --accent-l: 68% !important;
+  --color-accent: #6fb5ff !important;
+  --color-accent-hsl: 212, 89%, 68% !important;
+  --color-accent-1: #9dcfff !important;
+  --color-accent-2: #c6e3ff !important;
+  --color-accent-3: #498fd8 !important;
+  --interactive-accent: #6fb5ff !important;
+  --interactive-accent-hover: #9dcfff !important;
+  --interactive-accent-hsl: 212, 89%, 68% !important;
+  --background-modifier-border-focus: rgba(111, 181, 255, 0.62) !important;
+  --bold-color: #b9dcff !important;
+  --inline-code-color: #a9d4ff !important;
+  --inline-code-background-dark: rgba(92, 166, 255, 0.105) !important;
+  --inline-code-line: rgba(129, 195, 255, 0.22) !important;
+}
+
+/* Command palette: the input shelf and the outer shell share one cold edge. */
+body.theme-dark .modal-container .prompt {
+  border: 1px solid rgba(180, 215, 255, 0.19) !important;
+  outline: 0 none !important;
+}
+
+body:not(.is-phone).theme-dark div:has(> input.prompt-input) {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(142, 194, 255, 0.055),
+      rgba(142, 194, 255, 0.012)
+    ) !important;
+  border-top: 0 !important;
+  border-inline: 0 !important;
+  border-bottom: 1px solid rgba(111, 181, 255, 0.30) !important;
+  box-shadow: inset 0 -1px 0 rgba(4, 10, 18, 0.48) !important;
+}
+
+body.theme-dark .prompt input.prompt-input,
+body.theme-dark .prompt input.prompt-input:is(:focus, :focus-visible) {
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 none !important;
+  box-shadow: none !important;
+}
+
+body.theme-dark .prompt-results .suggestion-item.is-selected {
+  color: #f4f9ff !important;
+  border-color: rgba(111, 181, 255, 0.27) !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(92, 166, 255, 0.22),
+      rgba(142, 194, 255, 0.075)
+    ) !important;
+  box-shadow:
+    inset 3px 0 0 #6fb5ff,
+    inset 0 0 0 1px rgba(129, 195, 255, 0.08) !important;
+}
+
+/* Top and side-panel tabs: one crisp frost-blue active edge. */
+body.theme-dark
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.theme-dark
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active::before,
+body.theme-dark
+  .workspace-tab-header-container
+  .workspace-tab-header.is-active::after {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.theme-dark
+  .workspace-tabs.mod-top
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner {
+  color: #f3f8ff !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(214, 235, 255, 0.115),
+      rgba(142, 194, 255, 0.035)
+    ),
+    linear-gradient(
+      180deg,
+      rgba(92, 166, 255, 0.21),
+      rgba(92, 166, 255, 0.06)
+    ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(214, 235, 255, 0.18),
+    inset 0 -2px 0 #6fb5ff,
+    inset 0 0 0 1px rgba(129, 195, 255, 0.09),
+    0 4px 12px -8px rgba(0, 0, 0, 0.62) !important;
+}
+
+body.theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner {
+  color: #eef6ff !important;
+  background: rgba(142, 194, 255, 0.07) !important;
+  box-shadow: inset 0 -2px 0 #6fb5ff !important;
+}
+
+/* Settings: a calm control surface with a high-confidence focus state. */
+body.theme-dark .modal.mod-settings .setting-search-container {
+  padding: 14px 14px 12px !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container {
+  min-height: 48px !important;
+  border: 1px solid rgba(174, 211, 255, 0.20) !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(142, 194, 255, 0.075),
+      rgba(16, 28, 43, 0.48)
+    ) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container:is(:focus-within, .is-active) {
+  border-color: rgba(111, 181, 255, 0.78) !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(142, 194, 255, 0.105),
+      rgba(16, 28, 43, 0.55)
+    ) !important;
+  box-shadow:
+    0 0 0 3px rgba(76, 151, 240, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.075) !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container
+  input:is(:focus, :focus-visible) {
+  outline: 0 none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.theme-dark .modal.mod-settings input:focus,
+body.theme-dark .modal.mod-settings textarea:focus,
+body.theme-dark .modal.mod-settings select.dropdown:focus {
+  border-color: rgba(111, 181, 255, 0.62) !important;
+  box-shadow: 0 0 0 3px rgba(76, 151, 240, 0.16) !important;
+}
+
+body.theme-dark .modal.mod-settings .checkbox-container.is-enabled {
+  background: linear-gradient(
+    180deg,
+    #9dcfff 0%,
+    #6fb5ff 52%,
+    #2d74c4 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 0 12px rgba(92, 166, 255, 0.24) !important;
+}
+
+body.theme-dark .modal.mod-settings .setting-item.mod-navigable:hover,
+body.theme-dark .modal.mod-settings .setting-item.mod-action:hover {
+  background-color: rgba(129, 195, 255, 0.055) !important;
+}
+
+body.theme-dark .modal.mod-settings .installed-plugins-container .setting-item,
+body.theme-dark .modal .community-item {
+  background-color: rgba(202, 225, 255, 0.035) !important;
+  border-color: rgba(180, 215, 255, 0.12) !important;
+}
+
+body.theme-dark .status-bar {
+  color: var(--text-faint) !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(142, 194, 255, 0.035),
+      rgba(8, 17, 28, 0.38)
+    ) !important;
+  border-top-color: rgba(180, 215, 255, 0.10) !important;
+}
