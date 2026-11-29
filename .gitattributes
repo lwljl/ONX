@@ -3,6 +3,7 @@
 *.json text eol=lf
 *.md text eol=lf
 *.ps1 text eol=lf
+*.cmd text eol=crlf
 *.yml text eol=lf
 *.yaml text eol=lf
 *.png binary

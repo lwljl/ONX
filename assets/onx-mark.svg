@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">ONX Frost Glass mark</title>
+  <defs>
+    <linearGradient id="tile" x1="32" y1="18" x2="224" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111d"/>
+      <stop offset=".55" stop-color="#0e1c2c"/>
+      <stop offset="1" stop-color="#142b43"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="74" y1="80" x2="180" y2="178" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e8f6ff"/>
+      <stop offset=".45" stop-color="#9dcfff"/>
+      <stop offset="1" stop-color="#5f9ee8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(77 54) rotate(42) scale(174)">
+      <stop stop-color="#6fb5ff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#6fb5ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020912" flood-opacity=".58"/>
+    </filter>
+  </defs>
+  <rect x="9" y="9" width="238" height="238" rx="54" fill="url(#tile)" stroke="#315979" stroke-width="3"/>
+  <rect x="18" y="18" width="220" height="220" rx="45" fill="url(#glow)"/>
+  <g filter="url(#shadow)" fill="none" stroke="url(#ice)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74 176V80l108 96V80" stroke-width="26"/>
+  </g>
+  <path d="M84 160V96" stroke="#eef9ff" stroke-width="6" stroke-linecap="round" opacity=".72"/>
+</svg>
