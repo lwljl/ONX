@@ -1,61 +1,86 @@
 # ONX Frost Glass
 
-ONX Frost Glass（ONX 霜玻璃）是一款为 Obsidian 深色模式设计的冷色液态玻璃主题。它提供雾蓝环境光、悬浮玻璃面板、清晰的层级、长文排版优化，以及更适合长时间使用的设置界面。
+**一款为 Obsidian 深色模式设计的冷色液态玻璃主题。**
 
-![ONX Frost Glass 1.0.5 主界面：冷色玻璃侧栏、长文排版、表格与提示块](screenshot.png)
+ONX Frost Glass 将侧栏、编辑器、设置、命令面板与浮层收进同一套安静的霜蓝玻璃体系。它保留 Obsidian 的工作方式，只重新梳理长时间阅读与写作时最容易被打断的视觉细节。
 
-*ONX Frost Glass 1.0.5 · Obsidian 深色主界面*
+![最新版本](https://img.shields.io/github/v/release/lwljl/ONX?style=flat-square&label=release&color=6f8fc8)
+![Obsidian](https://img.shields.io/badge/Obsidian-1.15%2B-6f8fc8?style=flat-square)
+![深色模式](https://img.shields.io/badge/mode-dark-1f3247?style=flat-square)
+![许可证](https://img.shields.io/github/license/lwljl/ONX?style=flat-square&color=6f8fc8)
 
-## 特点
+[下载最新版](https://github.com/lwljl/ONX/releases/latest) · [快速安装](#30-秒安装) · [常见问题](#常见问题) · [提交反馈](https://github.com/lwljl/ONX/issues)
 
-- 冷蓝液态玻璃：侧栏、编辑器与浮层使用统一的深蓝玻璃材质。
-- 完整界面覆盖：设置、命令面板、菜单、文件树、标签页、代码块、表格与状态栏。
-- 舒适合一搜索：设置搜索框采用 48px 高度、充足的左右留白与冷色焦点环。
-- 中文长文优化：正文行高、段落间距、标题层级与内容宽度经过统一调整。
-- 安装即用：优化规则已经合并到 `theme.css`，不需要额外 CSS 片段或插件。
-- 干净启动：附带的 Windows 安装脚本会创建直达仓库的 ONX 启动快捷方式，不再反复经过 Obsidian 默认仓库选择器。
-- 保留 Style Settings：Border 主题原有的外观选项仍可通过 Style Settings 调整。
+![ONX Frost Glass 1.0.5：冷色玻璃侧栏、中文长文排版、表格与右侧大纲](screenshot.png)
 
-> 当前版本专注深色模式。亮色模式尚未适配。
+*ONX Frost Glass 1.0.5 · Obsidian 桌面深色模式*
 
-## 关于 Obsidian 启动页
+## 为什么是 ONX
 
-Obsidian 的仓库选择器是在任何仓库载入前由应用本体显示的启动界面。社区主题只有在进入仓库后才会载入，因此 `theme.css` 不能修改这个窗口；这是 Obsidian 的平台边界，不是主题渲染故障。
+ONX 不是在一层深色背景上堆叠发光效果，而是用克制的雾蓝环境光、细边界和半透明材质，建立稳定、连续、可以长时间停留的工作界面。
 
-ONX 不会为了改色而修改 `Obsidian.exe` 或注入非官方运行时代码，因为这会影响应用更新与完整性。使用下面的 Windows 启动入口可直接打开指定仓库，避开日常的默认启动页。
+| 你会得到 | 设计重点 |
+| --- | --- |
+| 统一的冷色玻璃体系 | 导航栏、文件树、编辑器、浮层与状态栏共享同一套材质与强调色 |
+| 为中文长文优化 | 更舒展的行高、段落间距、标题层级与正文宽度，减少连续阅读的压迫感 |
+| 完整的界面覆盖 | 设置、命令面板、菜单、标签页、表格、代码块和提示块保持一致 |
+| 更从容的设置搜索 | 48px 搜索框、充足的左右留白和清晰的冷色焦点环 |
+| 安装即用 | 所有优化已合并进单个 `theme.css`，不依赖额外 CSS 片段 |
+| 可选 Windows 启动入口 | 直接从桌面打开指定仓库，日常使用不必反复经过仓库选择页 |
 
-## 安装
+### 冷色，但不冷硬
 
-### 手动安装
+深蓝背景负责压低干扰，霜蓝强调色负责指出层级。面板之间只用必要的细线分隔，让玻璃感服务于结构，而不是抢走正文的注意力。
 
-1. 从 [Releases](https://github.com/lwljl/ONX/releases) 下载 `theme.css` 和 `manifest.json`。
-2. 在 Obsidian 仓库中创建 `.obsidian/themes/ONX Frost Glass/`。
-3. 将两个文件放入该目录。
-4. 打开 **设置 → 外观 → 主题**，选择 **ONX Frost Glass**。
+### 安静，但足够清晰
 
-也可以在 PowerShell 中直接安装到指定仓库：
+当前版本重点处理了文件树、编辑区与右侧面板的对齐，统一了设置页与命令面板的控件节奏，并恢复了设置弹出层的原生关闭行为。主题不会修改 `Obsidian.exe`，也不会注入非官方运行时代码。
+
+## 30 秒安装
+
+### 方式一：手动安装（推荐）
+
+1. 打开 [最新 Release](https://github.com/lwljl/ONX/releases/latest)，下载 `theme.css` 与 `manifest.json`。
+2. 在你的 Obsidian 仓库中创建主题目录：
+
+   ```text
+   <你的仓库>/.obsidian/themes/ONX Frost Glass/
+   ```
+
+   Windows 路径为：
+
+   ```text
+   <你的仓库>\.obsidian\themes\ONX Frost Glass\
+   ```
+
+3. 将 `theme.css` 和 `manifest.json` 放入该目录。
+4. 打开 Obsidian，进入 **设置 → 外观 → 主题**，选择 **ONX Frost Glass**。
+
+> 文件夹名称必须保持为 `ONX Frost Glass`，两个文件必须直接放在该文件夹内。
+
+### 方式二：Windows 一键安装
+
+下载或克隆本仓库源码，关闭 Obsidian 后双击根目录的 `Install-ONX.cmd`，按提示输入仓库路径。
+
+脚本会：
+
+- 构建并安装当前版本主题。
+- 在 Obsidian 未运行时自动选中 ONX。
+- 在桌面与开始菜单创建带 ONX 图标的直达仓库快捷方式。
+
+也可以在 PowerShell 中运行：
 
 ```powershell
-./scripts/build.ps1 -InstallTo "D:\path\to\your-vault"
+.\scripts\install.ps1 -VaultPath "D:\path\to\your-vault"
 ```
 
-### Windows 一键安装与启动入口
-
-关闭 Obsidian 后，双击仓库根目录的 `Install-ONX.cmd`，按提示输入仓库路径；也可以在 PowerShell 中直接运行：
+只想安装主题、不创建快捷方式时，可以执行：
 
 ```powershell
-./scripts/install.ps1 -VaultPath "D:\docs\ONX"
+.\scripts\build.ps1 -InstallTo "D:\path\to\your-vault"
 ```
 
-脚本会完成以下工作：
-
-1. 构建主题并安装到 `<仓库>/.obsidian/themes/ONX Frost Glass/`。
-2. 在没有运行中的 Obsidian 时，把主题写入仓库外观配置。
-3. 在桌面和开始菜单创建 **ONX Frost Glass** 快捷方式。快捷方式使用 `obsidian://open?vault=ONX` 直接进入仓库，并带有 ONX 图标。
-
-如果安装时 Obsidian 正在运行，脚本仍会更新主题文件，但不会改写外观配置，以免被运行中的应用覆盖。重启 Obsidian 后再次运行安装脚本，或手动在 **设置 → 外观 → 主题** 中选择 **ONX Frost Glass**。
-
-### BRAT
+### 方式三：BRAT
 
 安装 [BRAT](https://github.com/TfTHacker/obsidian42-brat)，选择 **Add Beta theme**，然后添加：
 
@@ -63,39 +88,74 @@ ONX 不会为了改色而修改 `Obsidian.exe` 或注入非官方运行时代码
 https://github.com/lwljl/ONX
 ```
 
-## 更新与发布
+## 兼容性
 
-主题版本以 `manifest.json` 为唯一来源。GitHub Release 标签必须与版本号完全一致，例如：
+| 项目 | 当前状态 |
+| --- | --- |
+| Obsidian | 1.15.0 及以上 |
+| 模式 | 深色模式 |
+| 平台 | 以桌面端为主要验证环境 |
+| 额外插件 | 不需要；Style Settings 可选，用于调整 Border 原有外观选项 |
+| 亮色模式 | 尚未适配 |
+| 移动端 | 尚未进行完整适配 |
+
+## 更新主题
+
+- **手动安装：** 下载新 Release，替换主题目录中的 `theme.css` 与 `manifest.json`，然后重启 Obsidian。
+- **Windows 一键安装：** 关闭 Obsidian 后重新运行 `Install-ONX.cmd`。
+- **BRAT：** 在 BRAT 中检查更新。
+
+主题版本以 `manifest.json` 为唯一来源。
+
+## 常见问题
+
+### 为什么首次打开 Obsidian 时，仓库选择页没有变成主题样式？
+
+仓库选择器会在任何仓库载入前由 Obsidian 本体显示。社区主题只有在进入仓库后才会加载，因此它无法修改这个窗口。这是 Obsidian 的平台边界，不是主题渲染故障。
+
+ONX 不会为了改色而修改 `Obsidian.exe` 或注入非官方运行时代码。若使用 Windows 安装脚本，桌面和开始菜单中的 ONX 快捷方式会直接打开指定仓库，避开日常的仓库选择页。
+
+### 安装后为什么在主题列表里看不到 ONX？
+
+请检查主题目录是否准确，并确认 `theme.css` 与 `manifest.json` 直接位于：
 
 ```text
-1.0.5
+<你的仓库>/.obsidian/themes/ONX Frost Glass/
 ```
 
-本地构建：
+同时确认 Obsidian 版本不低于 `1.15.0`，然后重启应用。
 
-```powershell
-./scripts/build.ps1
-```
+### 需要安装 CSS 片段或其他主题吗？
 
-构建会校验版本、远程资源和 CSS 结构，并在根目录生成可直接安装的 `theme.css`，同时创建：
+不需要。ONX 已经是完整主题，所有界面优化都包含在 `theme.css` 中。Style Settings 仅用于可选的细节调整。
 
-```text
-dist/ONX-Frost-Glass-1.0.5.zip
-```
+### 会提供亮色模式吗？
 
-推送同版本 Git 标签后，GitHub Actions 会自动创建 Release，并上传 `theme.css`、`manifest.json` 和压缩包。
+当前版本专注深色模式。亮色模式会单独设计、单独验证，不会通过简单反转颜色来完成。
 
 ## 项目结构
 
 ```text
 src/theme.css             Border 基础与 ONX 主界面样式
-src/onx-refinements.css   最终色彩、排版与控件优化
+src/onx-refinements.css   冷色体系、排版与控件优化
 theme.css                 构建后的安装文件
 manifest.json             Obsidian 主题清单
 Install-ONX.cmd           Windows 双击安装入口
 scripts/build.ps1         校验、构建与本地安装
 scripts/install.ps1       Windows 主题安装、配置与直达仓库快捷方式
 assets/onx.ico            启动快捷方式使用的 Windows 图标
+```
+
+## 从源码构建
+
+```powershell
+.\scripts\build.ps1
+```
+
+构建会校验版本、远程资源与 CSS 结构，在根目录生成 `theme.css`，并创建：
+
+```text
+dist/ONX-Frost-Glass-1.0.5.zip
 ```
 
 ## 致谢与许可
