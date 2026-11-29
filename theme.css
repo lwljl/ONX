@@ -1,5 +1,5 @@
 /*!
- * ONX Frost Glass 1.0.5
+ * ONX Frost Glass 1.0.6
  * Generated file: edit src/theme.css and src/onx-refinements.css instead.
  * Derived from Border by Akifyss and obsidian-theme-maple by subframe7536.
  * ONX modifications are licensed under the MIT License.
@@ -11222,7 +11222,9 @@ body.theme-dark:not(.is-mobile) {
   /* 玻璃：提高底色实体度，避免内容在复杂壁纸上失去对比 */
   --glass-gap: 8px;
   --onx-inner-gap: 4px;
-  --onx-sidebar-gap: 8px;
+  --onx-sidebar-gap: 6px;
+  --onx-topbar-height: 40px;
+  --onx-control-size: 32px;
   --glass-radius: 16px;
   --glass-blur: blur(18px) saturate(1.18);
   --glass-tint: rgba(10, 17, 27, 0.82);
@@ -11495,10 +11497,10 @@ body:not(.is-mobile).theme-dark
   .workspace-tab-header.is-active
   .workspace-tab-header-inner {
   background:
-    linear-gradient(180deg, rgba(255, 241, 225, 0.13), rgba(255, 241, 225, 0.035)),
+    linear-gradient(180deg, rgba(214, 235, 255, 0.12), rgba(142, 194, 255, 0.035)),
     linear-gradient(180deg, rgba(92, 166, 255, 0.24), rgba(92, 166, 255, 0.07)) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 244, 230, 0.22),
+    inset 0 1px 0 rgba(214, 235, 255, 0.19),
     inset 0 0 0 1px rgba(129, 195, 255, 0.10),
     0 4px 12px -8px rgba(0, 0, 0, 0.60) !important;
 }
@@ -11517,6 +11519,21 @@ body:not(.is-mobile).theme-dark
     opacity 140ms ease;
 }
 
+/* The upstream sidebar tab strip is 44px tall inside a 40px header, which
+   pushes the active tile against the divider. Keep the icon row centered in
+   the same 40px footprint as the header. */
+body:not(.is-mobile).theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  > .workspace-tabs.mod-top
+  > .workspace-tab-header-container
+  > .workspace-tab-header-container-inner {
+  box-sizing: border-box !important;
+  height: var(--onx-topbar-height) !important;
+  padding: 4px 6px !important;
+  margin: 0 !important;
+  align-items: center !important;
+}
+
 body:not(.is-mobile).theme-dark
   :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
   .workspace-tab-header:not(.is-active):hover
@@ -11531,9 +11548,10 @@ body:not(.is-mobile).theme-dark
   .workspace-tab-header.is-active
   .workspace-tab-header-inner {
   color: var(--text-normal) !important;
-  background: rgba(255, 255, 255, 0.055) !important;
+  background: rgba(142, 194, 255, 0.075) !important;
   box-shadow:
-    inset 0 -2px 0 #6fb5ff !important;
+    inset 0 1px 0 rgba(214, 235, 255, 0.16),
+    inset 0 0 0 1px rgba(129, 195, 255, 0.10) !important;
   opacity: 1;
 }
 
@@ -11808,7 +11826,7 @@ body:not(.is-mobile).theme-dark .menu {
   box-shadow:
     0 24px 56px -30px rgba(0, 0, 0, 0.94),
     0 8px 20px -12px rgba(0, 0, 0, 0.70),
-    inset 0 1px 0 rgba(255, 241, 225, 0.10) !important;
+    inset 0 1px 0 rgba(214, 235, 255, 0.10) !important;
   backdrop-filter: var(--menu-backdrop-filter) !important;
   -webkit-backdrop-filter: var(--menu-backdrop-filter) !important;
 }
@@ -12289,7 +12307,6 @@ body.theme-dark
     linear-gradient(180deg, rgba(92, 166, 255, 0.22), rgba(92, 166, 255, 0.065)) !important;
   box-shadow:
     inset 0 1px 0 rgba(214, 235, 255, 0.19),
-    inset 0 -2px 0 #6fb5ff,
     inset 0 0 0 1px rgba(129, 195, 255, 0.09),
     0 4px 12px -8px rgba(0, 0, 0, 0.62) !important;
 }
@@ -12299,8 +12316,10 @@ body.theme-dark
   .workspace-tab-header.is-active
   .workspace-tab-header-inner {
   color: var(--text-normal) !important;
-  background: rgba(202, 225, 255, 0.055) !important;
-  box-shadow: inset 0 -2px 0 #6fb5ff !important;
+  background: rgba(142, 194, 255, 0.075) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(214, 235, 255, 0.16),
+    inset 0 0 0 1px rgba(129, 195, 255, 0.10) !important;
 }
 
 body.theme-dark .workspace-tab-header-container {
@@ -12429,7 +12448,6 @@ body.theme-dark
     ) !important;
   box-shadow:
     inset 0 1px 0 rgba(214, 235, 255, 0.18),
-    inset 0 -2px 0 #6fb5ff,
     inset 0 0 0 1px rgba(129, 195, 255, 0.09),
     0 4px 12px -8px rgba(0, 0, 0, 0.62) !important;
 }
@@ -12439,8 +12457,10 @@ body.theme-dark
   .workspace-tab-header.is-active
   .workspace-tab-header-inner {
   color: #eef6ff !important;
-  background: rgba(142, 194, 255, 0.07) !important;
-  box-shadow: inset 0 -2px 0 #6fb5ff !important;
+  background: rgba(142, 194, 255, 0.075) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(214, 235, 255, 0.16),
+    inset 0 0 0 1px rgba(129, 195, 255, 0.10) !important;
 }
 
 /* Settings: a calm control surface with a high-confidence focus state. */
@@ -12775,4 +12795,106 @@ body:not(.is-mobile).theme-dark
   box-shadow:
     inset 0 0 0 1px rgba(174, 211, 255, 0.10),
     var(--glass-shadow) !important;
+}
+
+/* Workspace seam lock: keep the main tab strip, sidebar toggles, and glass
+   panels on one 40px control rhythm. These selectors intentionally outrank
+   the upstream card-layout rules so responsive widths cannot resurrect the
+   old 44px strip or a warm active-tab fill. */
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-root
+  > .workspace-tabs.mod-top {
+  margin-inline: 0 !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-root
+  > .workspace-tabs.mod-top
+  > .workspace-tab-header-container {
+  box-sizing: border-box !important;
+  height: var(--onx-topbar-height) !important;
+  padding-inline: 0 !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-root
+  > .workspace-tabs.mod-top
+  > .workspace-tab-header-container
+  > .workspace-tab-header-container-inner {
+  box-sizing: border-box !important;
+  height: var(--onx-topbar-height) !important;
+  padding: 4px 6px !important;
+  margin: 0 !important;
+  align-items: center !important;
+  overflow: clip !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-root
+  > .workspace-tabs.mod-top
+  .workspace-tab-header {
+  box-sizing: border-box !important;
+  height: var(--onx-control-size) !important;
+  padding-block: 0 !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-root
+  > .workspace-tabs.mod-top
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner {
+  box-sizing: border-box !important;
+  height: var(--onx-control-size) !important;
+  background:
+    linear-gradient(180deg, rgba(214, 235, 255, 0.12), rgba(142, 194, 255, 0.035)),
+    linear-gradient(180deg, rgba(92, 166, 255, 0.22), rgba(92, 166, 255, 0.065)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(214, 235, 255, 0.19),
+    inset 0 0 0 1px rgba(129, 195, 255, 0.10),
+    0 4px 12px -8px rgba(0, 0, 0, 0.62) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-root
+  > .workspace-tabs.mod-top
+  .sidebar-toggle-button.mod-right {
+  box-sizing: border-box !important;
+  flex: 0 0 var(--onx-topbar-height) !important;
+  width: var(--onx-topbar-height) !important;
+  height: var(--onx-topbar-height) !important;
+  margin: 0 !important;
+  padding: 4px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-inline-start: 1px solid rgba(180, 215, 255, 0.08) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-root
+  > .workspace-tabs.mod-top
+  .sidebar-toggle-button.mod-right
+  .clickable-icon {
+  box-sizing: border-box !important;
+  flex: 0 0 var(--onx-control-size) !important;
+  width: var(--onx-control-size) !important;
+  height: var(--onx-control-size) !important;
+  padding: 7px !important;
+}
+
+/* Keep a restrained, equal glass gap on both sides of the main editor. The
+   right split has a more specific card-layout margin upstream, so both open
+   and closed states are named explicitly. */
+body:not(.is-mobile).theme-dark
+  .workspace:is(.is-right-sidedock-open, :not(.is-right-sidedock-open))
+  > .workspace-split.mod-right-split,
+body:not(.is-mobile).theme-dark
+  .workspace.is-right-sidedock-open
+  > .workspace-split.mod-horizontal.mod-right-split {
+  margin: var(--glass-gap) 0 var(--glass-gap) var(--glass-gap) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-left-split
+  .nav-files-container {
+  padding-inline: var(--onx-sidebar-gap) !important;
 }

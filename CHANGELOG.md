@@ -2,6 +2,14 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.6 - 2026-11-29
+
+- Fixed the left, center, and right active tabs appearing to protrude past the 40px workspace headers.
+- Locked the main tab strip and sidebar toggles to a shared 40px control rhythm with 32px tab tiles.
+- Replaced the remaining warm active-tab and menu highlights with the frost-blue surface system.
+- Made the editor-to-sidebar gaps symmetrical when the outline pane is open or closed.
+- Removed the doubled inset around the file tree and restored a calm 6px content rhythm in narrow windows.
+
 ## 1.0.5 - 2026-11-29
 
 - Added a Windows installer helper that builds the theme, activates it when Obsidian is closed, and creates direct-to-vault desktop and Start menu shortcuts.

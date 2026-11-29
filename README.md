@@ -11,9 +11,9 @@ ONX Frost Glass 将侧栏、编辑器、设置、命令面板与浮层收进同�
 
 [下载最新版](https://github.com/lwljl/ONX/releases/latest) · [快速安装](#30-秒安装) · [常见问题](#常见问题) · [提交反馈](https://github.com/lwljl/ONX/issues)
 
-![ONX Frost Glass 1.0.5：冷色玻璃侧栏、中文长文排版、表格与右侧大纲](screenshot.png)
+![ONX Frost Glass 1.0.6：冷色玻璃侧栏、中文长文排版、表格与右侧大纲](screenshot.png)
 
-*ONX Frost Glass 1.0.5 · Obsidian 桌面深色模式*
+*ONX Frost Glass 1.0.6 · Obsidian 桌面深色模式*
 
 ## 为什么是 ONX
 
@@ -155,7 +155,7 @@ assets/onx.ico            启动快捷方式使用的 Windows 图标
 构建会校验版本、远程资源与 CSS 结构，在根目录生成 `theme.css`，并创建：
 
 ```text
-dist/ONX-Frost-Glass-1.0.5.zip
+dist/ONX-Frost-Glass-1.0.6.zip
 ```
 
 ## 致谢与许可
