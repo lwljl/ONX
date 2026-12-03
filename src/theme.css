@@ -5194,6 +5194,26 @@ body:not(.is-mobile).theme-dark .workspace-tabs:not(.mod-stacked) .workspace-tab
     border-radius: var(--border-radius-activated-tab-header-dark);
 }
 
+body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+    content: "";
+    width: calc(100% - 6px);
+    height: 3px;
+    background-color: var(--color-activated-tab-header-underline-light);
+    position: absolute;
+    top: 35px;
+    left: 3px;
+}
+
+body:not(.is-mobile).theme-dark .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+    content: "";
+    width: calc(100% - 6px);
+    height: 3px;
+    background-color: var(--color-activated-tab-header-underline-dark);
+    position: absolute;
+    top: 35px;
+    left: 3px;
+}
+
 /* tab - mobile*/
 
 .is-mobile .workspace-tab-header.is-active .workspace-tab-header-inner {

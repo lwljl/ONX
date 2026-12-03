@@ -2,6 +2,16 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.7 - 2026-12-04
+
+- Restored the two active-tab decoration rules that were accidentally omitted from the Border 1.13.9 base, bringing the upstream selector baseline back to complete coverage.
+- Added the previously missing ONX Motion companion plugin source, manifest, and styles to the repository.
+- Replaced ONX Motion's warm highlight palette with the frost-blue system used by the theme.
+- Fixed the plugin's tab-origin and tab-target selectors so the moving overlay does not sit on top of a duplicate active surface.
+- Preserved reduced-motion behavior and added window-resize cleanup for interrupted or out-of-bounds animations.
+- Added theme-only, companion-plugin, and complete-product build artifacts, plus an optional one-click companion plugin installation path.
+- Clarified the separation between `theme.css` and the optional executable plugin in the installation documentation.
+
 ## 1.0.6 - 2026-11-29
 
 - Fixed the left, center, and right active tabs appearing to protrude past the 40px workspace headers.

@@ -35,6 +35,9 @@ jobs:
         run: |
           $tag = $env:GITHUB_REF_NAME
           $package = "dist/ONX-Frost-Glass-$tag.zip"
-          gh release create $tag theme.css manifest.json $package `
+          $completePackage = "dist/ONX-Frost-Glass-$tag-complete.zip"
+          $pluginManifest = Get-Content -LiteralPath "plugin/onx-motion/manifest.json" -Raw | ConvertFrom-Json
+          $pluginPackage = "dist/ONX-Motion-$($pluginManifest.version).zip"
+          gh release create $tag theme.css manifest.json $package $pluginPackage $completePackage `
             --title "ONX Frost Glass $tag" `
             --generate-notes

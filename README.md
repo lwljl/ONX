@@ -11,9 +11,9 @@ ONX Frost Glass 将侧栏、编辑器、设置、命令面板与浮层收进同�
 
 [下载最新版](https://github.com/lwljl/ONX/releases/latest) · [快速安装](#30-秒安装) · [常见问题](#常见问题) · [提交反馈](https://github.com/lwljl/ONX/issues)
 
-![ONX Frost Glass 1.0.6：冷色玻璃侧栏、中文长文排版、表格与右侧大纲](screenshot.png)
+![ONX Frost Glass 1.0.7：冷色玻璃侧栏、中文长文排版、表格与右侧大纲](screenshot.png)
 
-*ONX Frost Glass 1.0.6 · Obsidian 桌面深色模式*
+*ONX Frost Glass 1.0.7 · Obsidian 桌面深色模式*
 
 ## 为什么是 ONX
 
@@ -25,7 +25,8 @@ ONX 不是在一层深色背景上堆叠发光效果，而是用克制的雾蓝�
 | 为中文长文优化 | 更舒展的行高、段落间距、标题层级与正文宽度，减少连续阅读的压迫感 |
 | 完整的界面覆盖 | 设置、命令面板、菜单、标签页、表格、代码块和提示块保持一致 |
 | 更从容的设置搜索 | 48px 搜索框、充足的左右留白和清晰的冷色焦点环 |
-| 安装即用 | 所有优化已合并进单个 `theme.css`，不依赖额外 CSS 片段 |
+| 安装即用 | 界面优化已合并进单个 `theme.css`，不依赖额外 CSS 片段 |
+| 可选的连续动效 | ONX Motion 让文件树与标签页的选中高亮连续滑动，并遵循系统“减少动态效果”设置 |
 | 可选 Windows 启动入口 | 直接从桌面打开指定仓库，日常使用不必反复经过仓库选择页 |
 
 ### 冷色，但不冷硬
@@ -34,7 +35,7 @@ ONX 不是在一层深色背景上堆叠发光效果，而是用克制的雾蓝�
 
 ### 安静，但足够清晰
 
-当前版本重点处理了文件树、编辑区与右侧面板的对齐，统一了设置页与命令面板的控件节奏，并恢复了设置弹出层的原生关闭行为。主题不会修改 `Obsidian.exe`，也不会注入非官方运行时代码。
+当前版本重点处理了文件树、编辑区与右侧面板的对齐，统一了设置页与命令面板的控件节奏，并恢复了设置弹出层的原生关闭行为。主题本身不会修改 `Obsidian.exe`。ONX Motion 是仓库内附带、可以独立停用的普通本地社区插件。
 
 ## 30 秒安装
 
@@ -65,7 +66,8 @@ ONX 不是在一层深色背景上堆叠发光效果，而是用克制的雾蓝�
 脚本会：
 
 - 构建并安装当前版本主题。
-- 在 Obsidian 未运行时自动选中 ONX。
+- 同时安装可选的 ONX Motion 配套插件。
+- 在 Obsidian 未运行时自动选中 ONX，并启用 ONX Motion。
 - 在桌面与开始菜单创建带 ONX 图标的直达仓库快捷方式。
 
 也可以在 PowerShell 中运行：
@@ -74,10 +76,22 @@ ONX 不是在一层深色背景上堆叠发光效果，而是用克制的雾蓝�
 .\scripts\install.ps1 -VaultPath "D:\path\to\your-vault"
 ```
 
+只安装主题、不需要滑动动效时，在命令末尾加上：
+
+```powershell
+.\scripts\install.ps1 -VaultPath "D:\path\to\your-vault" -ThemeOnly
+```
+
 只想安装主题、不创建快捷方式时，可以执行：
 
 ```powershell
 .\scripts\build.ps1 -InstallTo "D:\path\to\your-vault"
+```
+
+如果希望同时部署配套插件：
+
+```powershell
+.\scripts\build.ps1 -InstallTo "D:\path\to\your-vault" -WithCompanionPlugin
 ```
 
 ### 方式三：BRAT
@@ -88,6 +102,16 @@ ONX 不是在一层深色背景上堆叠发光效果，而是用克制的雾蓝�
 https://github.com/lwljl/ONX
 ```
 
+### 可选：安装 ONX Motion
+
+ONX Motion 只增强文件树和标签页切换时的连续高亮，不是主题渲染的必需组件。手动安装时，将仓库中的 `plugin/onx-motion` 整个文件夹复制到：
+
+```text
+<你的仓库>/.obsidian/plugins/onx-motion/
+```
+
+重启 Obsidian，在 **设置 → 第三方插件** 中关闭受限模式（如果尚未关闭），然后启用 **ONX Motion**。插件只监听工作区切换，不联网，也不会修改仓库笔记。它遵循系统的 `prefers-reduced-motion` 设置；需要完全静止的界面时也可以随时停用。
+
 ## 兼容性
 
 | 项目 | 当前状态 |
@@ -95,7 +119,8 @@ https://github.com/lwljl/ONX
 | Obsidian | 1.15.0 及以上 |
 | 模式 | 深色模式 |
 | 平台 | 以桌面端为主要验证环境 |
-| 额外插件 | 不需要；Style Settings 可选，用于调整 Border 原有外观选项 |
+| ONX Motion | 可选；仅提供文件树与标签页切换动效 |
+| Style Settings | 可选；用于调整 Border 原有外观选项 |
 | 亮色模式 | 尚未适配 |
 | 移动端 | 尚未进行完整适配 |
 
@@ -106,6 +131,8 @@ https://github.com/lwljl/ONX
 - **BRAT：** 在 BRAT 中检查更新。
 
 主题版本以 `manifest.json` 为唯一来源。
+
+从 `1.0.5` 或 `1.0.6` 升级后，可以用 `theme.css` 第一行确认版本。`1.0.7` 补回了 Border 1.13.9 基线中遗漏的两条活动标签装饰规则，并将完整的 ONX Motion 源码、样式和打包流程重新纳入仓库。
 
 ## 常见问题
 
@@ -127,7 +154,11 @@ ONX 不会为了改色而修改 `Obsidian.exe` 或注入非官方运行时代码
 
 ### 需要安装 CSS 片段或其他主题吗？
 
-不需要。ONX 已经是完整主题，所有界面优化都包含在 `theme.css` 中。Style Settings 仅用于可选的细节调整。
+主题本身不需要任何 CSS 片段，界面与排版优化都包含在 `theme.css` 中。Style Settings 仅用于可选的细节调整。文件树与标签页的连续滑动高亮需要配合同仓库提供的 ONX Motion 插件；不安装插件时，会保留完整的静态选中样式。
+
+### 安装后文件树或标签页没有滑动效果？
+
+先确认 `.obsidian/plugins/onx-motion/` 中存在 `main.js`、`manifest.json` 和 `styles.css`，再在 **设置 → 第三方插件** 中启用 **ONX Motion** 并重启 Obsidian。如果系统启用了“减少动态效果”，插件会按无障碍设置自动关闭动画。
 
 ### 会提供亮色模式吗？
 
@@ -140,9 +171,10 @@ src/theme.css             Border 基础与 ONX 主界面样式
 src/onx-refinements.css   冷色体系、排版与控件优化
 theme.css                 构建后的安装文件
 manifest.json             Obsidian 主题清单
+plugin/onx-motion/        可选的滑动选中高亮插件源码
 Install-ONX.cmd           Windows 双击安装入口
-scripts/build.ps1         校验、构建与本地安装
-scripts/install.ps1       Windows 主题安装、配置与直达仓库快捷方式
+scripts/build.ps1         校验、构建、打包与本地安装
+scripts/install.ps1       Windows 完整产品安装、配置与直达仓库快捷方式
 assets/onx.ico            启动快捷方式使用的 Windows 图标
 ```
 
@@ -155,8 +187,12 @@ assets/onx.ico            启动快捷方式使用的 Windows 图标
 构建会校验版本、远程资源与 CSS 结构，在根目录生成 `theme.css`，并创建：
 
 ```text
-dist/ONX-Frost-Glass-1.0.6.zip
+dist/ONX-Frost-Glass-1.0.7.zip
+dist/ONX-Motion-1.1.1.zip
+dist/ONX-Frost-Glass-1.0.7-complete.zip
 ```
+
+主题 ZIP 仍只包含 `theme.css` 与主题清单；插件与完整产品包单独发布，避免把执行代码伪装成纯主题文件。
 
 ## 致谢与许可
 

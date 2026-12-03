@@ -6,6 +6,8 @@ param(
 
     [string]$ShortcutName = "ONX Frost Glass",
 
+    [switch]$ThemeOnly,
+
     [switch]$NoDesktopShortcut,
 
     [switch]$NoStartMenuShortcut,
@@ -120,6 +122,43 @@ function Set-InstalledTheme {
     return $true
 }
 
+function Enable-InstalledPlugin {
+    param([string]$VaultRoot)
+
+    if (Get-Process -Name "Obsidian" -ErrorAction SilentlyContinue) {
+        Write-Warning "Obsidian is running. ONX Motion was installed, but community-plugins.json was left unchanged."
+        return $false
+    }
+
+    $configDirectory = Join-Path $VaultRoot ".obsidian"
+    $pluginsPath = Join-Path $configDirectory "community-plugins.json"
+    $pluginIds = [Collections.Generic.List[string]]::new()
+
+    if (Test-Path -LiteralPath $pluginsPath -PathType Leaf) {
+        $pluginsText = [IO.File]::ReadAllText($pluginsPath, $utf8)
+        try {
+            $existingPlugins = @($pluginsText | ConvertFrom-Json)
+        }
+        catch {
+            throw "Cannot update community-plugins.json because it is not valid JSON: $($_.Exception.Message)"
+        }
+
+        foreach ($pluginId in $existingPlugins) {
+            if ($pluginId -is [string] -and $pluginId -and -not $pluginIds.Contains($pluginId)) {
+                $pluginIds.Add($pluginId)
+            }
+        }
+    }
+
+    if (-not $pluginIds.Contains("onx-motion")) {
+        $pluginIds.Add("onx-motion")
+    }
+
+    $pluginsJson = ConvertTo-Json -InputObject @($pluginIds) -Depth 5
+    [IO.File]::WriteAllText($pluginsPath, $pluginsJson + "`n", $utf8)
+    return $true
+}
+
 function New-OnxShortcut {
     param(
         [string]$Directory,
@@ -169,8 +208,12 @@ $manifest = [IO.File]::ReadAllText((Join-Path $root "manifest.json"), $utf8) | C
 $buildScript = Join-Path $root "scripts/build.ps1"
 $iconSource = Join-Path $root "assets/onx.ico"
 
-& $buildScript -InstallTo $vaultRoot
+& $buildScript -InstallTo $vaultRoot -WithCompanionPlugin:(-not $ThemeOnly)
 $themeActivated = Set-InstalledTheme -VaultRoot $vaultRoot
+$pluginActivated = $false
+if (-not $ThemeOnly) {
+    $pluginActivated = Enable-InstalledPlugin -VaultRoot $vaultRoot
+}
 
 $launcherDirectory = Join-Path $env:LOCALAPPDATA $themeName
 New-Item -ItemType Directory -Path $launcherDirectory -Force | Out-Null
@@ -203,6 +246,7 @@ Write-Host "ONX Frost Glass $($manifest.version) installed"
 Write-Host "  Vault:       $vaultRoot"
 Write-Host "  Obsidian:    $obsidianExecutable"
 Write-Host "  Theme set:   $themeActivated"
+Write-Host "  Motion set:  $(if ($ThemeOnly) { 'not installed (-ThemeOnly)' } else { $pluginActivated })"
 Write-Host "  Launch URI:  $vaultUri"
 foreach ($shortcutPath in $createdShortcuts) {
     Write-Host "  Shortcut:    $shortcutPath"

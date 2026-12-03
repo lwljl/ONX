@@ -1,0 +1,9 @@
+{
+  "id": "onx-motion",
+  "name": "ONX Motion",
+  "version": "1.1.1",
+  "minAppVersion": "1.15.0",
+  "description": "Adds subtle frost-blue glass motion when switching files and tabs.",
+  "author": "ONX",
+  "isDesktopOnly": true
+}

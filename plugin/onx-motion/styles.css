@@ -1,0 +1,110 @@
+.onx-sliding-selection,
+.onx-sliding-tab-indicator {
+  --onx-motion-accent: var(--interactive-accent, #6fb5ff);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  overflow: hidden;
+  background: rgba(92, 166, 255, 0.11);
+  background: color-mix(
+    in srgb,
+    var(--onx-motion-accent) 11%,
+    transparent
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 235, 255, 0.09),
+    0 12px 24px -18px rgba(0, 0, 0, 0.72);
+  will-change: transform;
+}
+
+.onx-sliding-selection {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(214, 235, 255, 0.035),
+      rgba(214, 235, 255, 0) 58%
+    ),
+    rgba(92, 166, 255, 0.11);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(214, 235, 255, 0.035),
+      rgba(214, 235, 255, 0) 58%
+    ),
+    color-mix(in srgb, var(--onx-motion-accent) 11%, transparent);
+  box-shadow:
+    inset 3px 0 0 var(--onx-motion-accent),
+    inset 0 0 0 1px rgba(214, 235, 255, 0.09),
+    0 12px 24px -18px rgba(0, 0, 0, 0.72);
+}
+
+.onx-sliding-tab-indicator {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(214, 235, 255, 0.09),
+      rgba(214, 235, 255, 0.025)
+    ),
+    rgba(92, 166, 255, 0.12);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(214, 235, 255, 0.09),
+      rgba(214, 235, 255, 0.025)
+    ),
+    color-mix(in srgb, var(--onx-motion-accent) 12%, transparent);
+  box-shadow:
+    inset 0 -2px 0 var(--onx-motion-accent),
+    inset 0 0 0 1px rgba(214, 235, 255, 0.09),
+    0 8px 18px -14px rgba(0, 0, 0, 0.65);
+}
+
+.nav-files-container,
+.workspace-tab-header-container {
+  position: relative;
+  isolation: isolate;
+}
+
+.nav-files-container .nav-file-title,
+.workspace-tab-header-container .workspace-tab-header {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-file-title:is(
+  .onx-sliding-select-origin,
+  .onx-sliding-select-target
+) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.workspace-tab-header:is(
+  .onx-sliding-tab-origin,
+  .onx-sliding-tab-target
+)::before,
+.workspace-tab-header:is(
+  .onx-sliding-tab-origin,
+  .onx-sliding-tab-target
+)::after {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.workspace-tab-header:is(
+  .onx-sliding-tab-origin,
+  .onx-sliding-tab-target
+) .workspace-tab-header-inner {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onx-sliding-selection,
+  .onx-sliding-tab-indicator {
+    display: none !important;
+  }
+}
