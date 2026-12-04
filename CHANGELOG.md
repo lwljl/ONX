@@ -2,6 +2,17 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.8 - 2026-12-05
+
+- Unified the Settings and Community themes dialogs on the same cold frost-blue surface, border, and shadow system.
+- Restored a visible 30×30 Settings close button with a dedicated keyboard focus ring and native click behavior.
+- Kept the Settings search field at 48px with clear icon, text, and focus spacing.
+- Fixed narrow-window dropdown and settings action-button overflow, and restored the compact language-picker control without clipping.
+- Made Community theme cards responsive from four columns down to one without horizontal cropping.
+- Added a safe inset active-tab edge that remains inside the 32px tab tile and cannot protrude into adjacent chrome.
+- Removed the remaining warm UI fallbacks and added a final visual parity layer for settings, community cards, and active tabs.
+- Refreshed the README preview from an isolated demo vault so no personal folders or private paths are exposed.
+
 ## 1.0.7 - 2026-12-04
 
 - Restored the two active-tab decoration rules that were accidentally omitted from the Border 1.13.9 base, bringing the upstream selector baseline back to complete coverage.

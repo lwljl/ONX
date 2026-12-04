@@ -64,7 +64,7 @@ body.theme-dark:not(.is-mobile) {
   /* 玻璃：提高底色实体度，避免内容在复杂壁纸上失去对比 */
   --glass-gap: 8px;
   --onx-inner-gap: 4px;
-  --onx-sidebar-gap: 6px;
+  --onx-sidebar-gap: 8px;
   --onx-topbar-height: 40px;
   --onx-control-size: 32px;
   --glass-radius: 16px;
@@ -1094,6 +1094,34 @@ body.theme-dark .modal.mod-settings .dropdown {
   border-color: rgba(180, 215, 255, 0.13) !important;
 }
 
+/* Let dropdowns use the space left by their action buttons so installed
+   theme names and longer values stay readable instead of being clipped. */
+body.theme-dark
+  .modal.mod-settings
+  .setting-item-control:not(:has(> .setting-command-hotkeys))
+  > select.dropdown:not(.is-measuring) {
+  flex: 1 1 180px !important;
+  width: auto !important;
+  max-width: 240px !important;
+}
+
+/* Language pickers render the current value as a separate label and leave
+   only the compact "+" select in the control row. Keep that select
+   measurement-driven so it cannot wrap past the settings card. */
+body.theme-dark
+  .modal.mod-settings
+  .setting-item-control
+  > .setting-command-hotkeys
+  + select.dropdown:not(.is-measuring) {
+  flex: 0 0 auto !important;
+  width: var(--dropdown-fitted-width, 32px) !important;
+  max-width: var(--dropdown-fitted-width, 32px) !important;
+  padding-inline: 0 !important;
+  background-image: none !important;
+  text-align: center !important;
+  text-align-last: center !important;
+}
+
 body.theme-dark .modal.mod-settings .checkbox-container {
   background-color: rgba(202, 225, 255, 0.13) !important;
   box-shadow:
@@ -1431,12 +1459,11 @@ body.theme-dark
 
 body.theme-dark
   .modal.mod-settings
-  > :is(.modal-header-button, .modal-close-button):is(:hover, :focus-visible) {
+  > :is(.modal-header-button, .modal-close-button):hover {
   color: #edf5ff !important;
   border-color: rgba(180, 215, 255, 0.16) !important;
   background: rgba(129, 195, 255, 0.11) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
-  outline: 0 !important;
 }
 
 body.theme-dark .status-bar {
@@ -1655,7 +1682,6 @@ body:not(.is-mobile).theme-dark
   > .workspace-tab-header-container {
   box-sizing: border-box !important;
   height: var(--onx-topbar-height) !important;
-  padding-inline: 0 !important;
 }
 
 body:not(.is-mobile).theme-dark
@@ -1739,4 +1765,323 @@ body:not(.is-mobile).theme-dark
   .workspace-split.mod-left-split
   .nav-files-container {
   padding-inline: var(--onx-sidebar-gap) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Final visual parity lock
+
+   The upstream Border theme contributes several late, high-specificity rules.
+   Keep the restored ONX details in one final layer so model dialogs, community
+   cards, and active tabs cannot drift back to warm or borderless variants when
+   another rule is appended above this point.
+   ------------------------------------------------------------------------- */
+
+/* Restore the frost-blue active edge without increasing the safe 32px tab
+   height. The inset edge stays inside the glass tile and cannot protrude into
+   the workspace title bar or overlap the neighbouring tab. */
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-root
+  > .workspace-tabs.mod-top
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner {
+  box-shadow:
+    inset 0 1px 0 rgba(214, 235, 255, 0.19),
+    inset 0 -2px 0 #6fb5ff,
+    inset 0 0 0 1px rgba(129, 195, 255, 0.10),
+    0 4px 12px -8px rgba(0, 0, 0, 0.62) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner {
+  box-shadow:
+    inset 0 1px 0 rgba(214, 235, 255, 0.16),
+    inset 0 -2px 0 #6fb5ff,
+    inset 0 0 0 1px rgba(129, 195, 255, 0.10) !important;
+}
+
+/* Keep the reading column on the same wrap rhythm as ONX 1.0.5. The newer
+   Border base gives the centre pane four extra pixels, so inset only the
+   Markdown canvas's leading edge. Its trailing edge and the symmetric 8px
+   glass gutters remain unchanged. */
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-root
+  .workspace-leaf.mod-active
+  .workspace-leaf-content
+  > .view-content:has(> .markdown-source-view) {
+  padding-inline-start: 8px !important;
+}
+
+/* Settings and community browsers are two views of the same native modal.
+   Give them one surface, one border rhythm, and one close affordance. */
+body.theme-dark .modal:is(.mod-settings, .mod-community-modal) {
+  --modal-background: rgba(9, 17, 28, 0.96);
+  --modal-radius: 16px;
+  --modal-border-width: 1px;
+  --modal-border-color: rgba(180, 215, 255, 0.16);
+  --modal-sidebar-background: rgba(6, 12, 20, 0.48);
+  --settings-background: var(--modal-background);
+  --setting-items-background: rgba(202, 225, 255, 0.035);
+  --setting-items-border-width: 1px;
+  --setting-items-border-color: rgba(180, 215, 255, 0.12);
+  --setting-items-divider-width: 1px;
+  --setting-items-divider-color: rgba(180, 215, 255, 0.085);
+  --setting-items-radius: 12px;
+  --ui-line: rgba(180, 215, 255, 0.11);
+  --ui-line-strong: rgba(174, 211, 255, 0.20);
+  --ui-fill-faint: rgba(202, 225, 255, 0.018);
+  --ui-fill-soft: rgba(202, 225, 255, 0.045);
+  --ui-fill-hover: rgba(129, 195, 255, 0.075);
+  --ui-fill-strong: rgba(129, 195, 255, 0.13);
+  --ui-accent-soft: rgba(92, 166, 255, 0.14);
+  --modal-shadow:
+    0 38px 96px -38px rgba(0, 0, 0, 0.94),
+    0 10px 30px -14px rgba(0, 0, 0, 0.64);
+  background:
+    radial-gradient(
+      62% 56% at 102% 104%,
+      rgba(58, 120, 185, 0.13) 0%,
+      rgba(58, 120, 185, 0) 72%
+    ),
+    radial-gradient(
+      54% 48% at 0% 0%,
+      rgba(66, 112, 158, 0.20) 0%,
+      rgba(66, 112, 158, 0) 72%
+    ),
+    linear-gradient(155deg, #0b1420 0%, #0e1927 55%, #112237 100%) !important;
+  border-color: rgba(180, 215, 255, 0.16) !important;
+  box-shadow: var(--modal-shadow) !important;
+  backdrop-filter: blur(20px) saturate(1.16) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.16) !important;
+}
+
+body.theme-dark .modal:is(.mod-settings, .mod-community-modal)::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(111, 181, 255, 0.31),
+    transparent
+  ) !important;
+}
+
+body.theme-dark
+  .modal:is(.mod-settings, .mod-community-modal)
+  > :is(.modal-header-button, .modal-close-button) {
+  position: absolute !important;
+  top: 10px !important;
+  inset-inline-end: 12px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  color: #b9c4d2 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 20 !important;
+}
+
+body.theme-dark
+  .modal:is(.mod-settings, .mod-community-modal)
+  > :is(.modal-header-button, .modal-close-button)
+  > :is(svg, .svg-icon) {
+  display: none !important;
+}
+
+body.theme-dark
+  .modal:is(.mod-settings, .mod-community-modal)
+  > :is(.modal-header-button, .modal-close-button)::before {
+  content: "\00d7" !important;
+  display: block !important;
+  color: currentColor !important;
+  font-family: var(--font-interface) !important;
+  font-size: 21px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  opacity: 1 !important;
+}
+
+body.theme-dark
+  .modal:is(.mod-settings, .mod-community-modal)
+  > :is(.modal-header-button, .modal-close-button):hover {
+  color: #edf5ff !important;
+  border-color: rgba(180, 215, 255, 0.16) !important;
+  background: rgba(129, 195, 255, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .modal:is(.mod-settings, .mod-community-modal)
+  > :is(.modal-header-button, .modal-close-button):focus-visible {
+  outline: 2px solid rgba(111, 181, 255, 0.88) !important;
+  outline-offset: 2px !important;
+}
+
+body.theme-dark .modal.mod-community-modal .modal-sidebar {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(142, 194, 255, 0.045),
+      rgba(11, 20, 32, 0) 190px
+    ) !important;
+}
+
+body.theme-dark .modal.mod-community-modal .community-modal-controls {
+  padding: 2px 0 0 !important;
+}
+
+body.theme-dark .modal.mod-community-modal .community-modal-search {
+  min-height: 60px !important;
+  align-items: center !important;
+}
+
+body.theme-dark
+  .modal.mod-community-modal
+  .community-modal-search
+  .search-input-container {
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  border: 1px solid rgba(174, 211, 255, 0.20) !important;
+  border-radius: 12px !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(142, 194, 255, 0.075),
+      rgba(16, 28, 43, 0.48)
+    ) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055) !important;
+}
+
+body.theme-dark
+  .modal.mod-community-modal
+  .community-modal-search
+  .search-input-container:focus-within {
+  border-color: rgba(111, 181, 255, 0.78) !important;
+  box-shadow:
+    0 0 0 3px rgba(76, 151, 240, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.075) !important;
+}
+
+body.theme-dark
+  .modal.mod-community-modal
+  .community-modal-search-summary {
+  color: var(--text-muted) !important;
+  padding: 7px 16px 12px !important;
+  border-bottom: 1px solid rgba(180, 215, 255, 0.09) !important;
+}
+
+body.theme-dark
+  .modal.mod-community-modal
+  .community-modal-search-results-wrapper,
+body.theme-dark
+  .modal.mod-community-modal
+  .community-modal-search-results,
+body.theme-dark .modal.mod-community-modal .community-item,
+body.theme-dark .modal.mod-community-modal .community-item > * {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+}
+
+body.theme-dark
+  .modal.mod-community-modal
+  .community-modal-search-results {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 220px), 1fr)
+  ) !important;
+  gap: 12px !important;
+  padding: 12px !important;
+}
+
+body.theme-dark .modal.mod-community-modal .community-item {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(202, 225, 255, 0.042),
+      rgba(202, 225, 255, 0.014)
+    ),
+    rgba(9, 17, 28, 0.38) !important;
+  border: 1px solid rgba(180, 215, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(214, 235, 255, 0.055),
+    0 10px 24px -22px rgba(0, 0, 0, 0.90) !important;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease !important;
+}
+
+body.theme-dark .modal.mod-community-modal .community-item:hover {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(142, 194, 255, 0.105),
+      rgba(142, 194, 255, 0.035)
+    ),
+    rgba(9, 17, 28, 0.44) !important;
+  border-color: rgba(129, 195, 255, 0.27) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(214, 235, 255, 0.08),
+    0 12px 28px -22px rgba(0, 0, 0, 0.96) !important;
+}
+
+body.theme-dark .modal.mod-community-modal .community-item.is-selected {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(92, 166, 255, 0.18),
+      rgba(92, 166, 255, 0.045)
+    ),
+    rgba(9, 17, 28, 0.46) !important;
+  border-color: rgba(111, 181, 255, 0.48) !important;
+  box-shadow:
+    inset 3px 0 0 #6fb5ff,
+    inset 0 1px 0 rgba(214, 235, 255, 0.08) !important;
+}
+
+body.theme-dark .modal.mod-community-modal .community-item-name {
+  color: #eef6ff !important;
+}
+
+body.theme-dark .modal.mod-community-modal .community-item-screenshot {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  border-color: rgba(180, 215, 255, 0.14) !important;
+}
+
+body.theme-dark .modal.mod-community-modal .community-item-badge,
+body.theme-dark .modal.mod-community-modal .community-item .flair {
+  border-color: rgba(129, 195, 255, 0.28) !important;
+  background-color: rgba(92, 166, 255, 0.15) !important;
+  color: #a9d4ff !important;
+}
+
+/* At narrow widths the community sort button moves to the same edge as the
+   modal close control. Reserve that corner so both targets remain distinct. */
+@media (max-width: 600px) {
+  body.theme-dark
+    .modal.mod-community-modal
+    .community-modal-search {
+    padding-inline-end: 50px !important;
+  }
+
+  body.theme-dark .modal.mod-settings .setting-item-control {
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    row-gap: 6px !important;
+  }
+
+  body.theme-dark .modal.mod-settings .setting-item-control > button {
+    flex: 0 0 auto !important;
+  }
 }
