@@ -11,9 +11,9 @@ ONX Frost Glass 将侧栏、编辑器、设置、命令面板与浮层收进同�
 
 [下载最新版](https://github.com/lwljl/ONX/releases/latest) · [快速安装](#30-秒安装) · [常见问题](#常见问题) · [提交反馈](https://github.com/lwljl/ONX/issues)
 
-![ONX Frost Glass 1.0.8：冷色玻璃侧栏、中文长文排版、Callout 与右侧大纲](screenshot.png)
+![ONX Frost Glass 1.0.9：冷色玻璃侧栏、中文长文排版、Callout 与右侧大纲](screenshot.png)
 
-*ONX Frost Glass 1.0.8 · Obsidian 桌面深色模式*
+*ONX Frost Glass 1.0.9 · Obsidian 桌面深色模式*
 
 ## 为什么是 ONX
 
@@ -132,7 +132,7 @@ ONX Motion 只增强文件树和标签页切换时的连续高亮，不是主题
 
 主题版本以 `manifest.json` 为唯一来源。
 
-从 `1.0.7` 升级后，可以用 `theme.css` 文件头的版本注释确认版本。`1.0.8` 重新统一了设置与社区主题弹窗，修复了窄窗口中的下拉框溢出，并让设置关闭按钮在悬停和键盘聚焦时保持清晰可见。
+从 `1.0.8` 升级后，可以用 `theme.css` 文件头的版本注释确认版本。`1.0.9` 移除了工作区外层多余的轮廓，使导航栏、编辑区和右侧栏之间只保留一层玻璃边界；同时重新生成 README 预览图。
 
 ## 常见问题
 
@@ -187,9 +187,9 @@ assets/onx.ico            启动快捷方式使用的 Windows 图标
 构建会校验版本、远程资源与 CSS 结构，在根目录生成 `theme.css`，并创建：
 
 ```text
-dist/ONX-Frost-Glass-1.0.8.zip
+dist/ONX-Frost-Glass-1.0.9.zip
 dist/ONX-Motion-1.1.1.zip
-dist/ONX-Frost-Glass-1.0.8-complete.zip
+dist/ONX-Frost-Glass-1.0.9-complete.zip
 ```
 
 主题 ZIP 仍只包含 `theme.css` 与主题清单；插件与完整产品包单独发布，避免把执行代码伪装成纯主题文件。

@@ -2085,3 +2085,16 @@ body.theme-dark .modal.mod-community-modal .community-item .flair {
     flex: 0 0 auto !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Single-boundary surface lock
+
+   The upstream Border base paints a workspace-wide card outline through
+   .workspace::before. ONX already gives every glass panel its own inset
+   hairline and ambient shadow, so the workspace layer appears as a second,
+   disconnected line in the gutters around the ribbon and tab strips.
+   ------------------------------------------------------------------------- */
+
+body:not(.is-mobile).theme-dark .workspace::before {
+  display: none !important;
+}

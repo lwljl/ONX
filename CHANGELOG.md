@@ -2,6 +2,13 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.9 - 2026-12-05
+
+- Removed the extra workspace-wide outline that appeared as a second disconnected line around the ribbon, center editor, and right sidebar.
+- Kept each glass panel on its own single frost-blue hairline and ambient shadow so the gutters remain clean without losing panel boundaries.
+- Verified the single-boundary layout at 1920, 1320, 1024, and 860 pixel widths with no horizontal overflow.
+- Refreshed the README preview from the isolated test vault to show the corrected panel seams.
+
 ## 1.0.8 - 2026-12-05
 
 - Unified the Settings and Community themes dialogs on the same cold frost-blue surface, border, and shadow system.
