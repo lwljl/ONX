@@ -2,6 +2,13 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.10 - 2026-12-06
+
+- Removed the inner input outline that produced two concentric blue borders when a Settings or Community search field received focus.
+- Kept one high-contrast frost-blue focus ring on the search surface, including mouse and keyboard focus.
+- Restored a persistent, clearly bounded close button in Settings and Community dialogs with a larger hit target and a dedicated keyboard focus ring.
+- Restored Obsidian's native close icon and retained a local glyph fallback for builds that do not provide an SVG.
+
 ## 1.0.9 - 2026-12-05
 
 - Removed the extra workspace-wide outline that appeared as a second disconnected line around the ribbon, center editor, and right sidebar.
