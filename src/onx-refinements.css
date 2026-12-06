@@ -2088,3 +2088,69 @@ body.theme-dark
   outline: 2px solid rgba(111, 181, 255, 0.92) !important;
   outline-offset: 2px !important;
 }
+
+/* ---------------------------------------------------------------------------
+   Compact desktop modal search
+
+   A 48px field plus its surrounding padding reads like a primary action rather
+   than a settings filter. Keep desktop search controls at 36px, aligned with
+   the denser settings rows. Mobile retains its larger touch target.
+   ------------------------------------------------------------------------- */
+
+body:not(.is-mobile).theme-dark
+  .modal.mod-settings
+  .setting-search-container {
+  padding: 8px 12px !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container,
+body:not(.is-mobile).theme-dark
+  .modal.mod-community-modal
+  .community-modal-search
+  .search-input-container {
+  box-sizing: border-box !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 10px !important;
+  gap: 8px !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container::before,
+body:not(.is-mobile).theme-dark
+  .modal.mod-community-modal
+  .community-modal-search
+  .search-input-container::before {
+  top: calc(50% - 8px) !important;
+  left: 10px !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container
+  :is(input, input:focus, input:focus-visible),
+body:not(.is-mobile).theme-dark
+  .modal.mod-community-modal
+  .community-modal-search
+  .search-input-container
+  :is(input, input:focus, input:focus-visible) {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding-inline: 30px 10px !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .modal.mod-community-modal
+  .community-modal-search {
+  min-height: 50px !important;
+}

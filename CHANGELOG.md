@@ -2,6 +2,11 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.11 - 2026-12-06
+
+- Reduced desktop Settings and Community search fields from 48px to a compact 36px control height, with tighter surrounding padding and icon alignment.
+- Kept the larger mobile touch target and the single high-confidence focus ring introduced in 1.0.10.
+
 ## 1.0.10 - 2026-12-06
 
 - Removed the inner input outline that produced two concentric blue borders when a Settings or Community search field received focus.
