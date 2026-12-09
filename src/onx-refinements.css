@@ -69,8 +69,8 @@ body.theme-dark:not(.is-mobile) {
   --onx-control-size: 32px;
   --glass-radius: 16px;
   --glass-blur: blur(18px) saturate(1.18);
-  --glass-tint: rgba(10, 17, 27, 0.82);
-  --glass-tint-root: rgba(8, 14, 22, 0.91);
+  --glass-tint: rgba(10, 17, 27, 0.74);
+  --glass-tint-root: rgba(8, 14, 22, 0.76);
   --glass-hi: rgba(214, 235, 255, 0.065);
   --glass-edge-top: rgba(174, 211, 255, 0.24);
   --glass-edge-mid: rgba(255, 255, 255, 0.075);
@@ -82,11 +82,11 @@ body.theme-dark:not(.is-mobile) {
   --ui-accent-soft: rgba(92, 166, 255, 0.14);
 
   /* 浮层用更实的表面，保证命令面板和菜单中的数据可读 */
-  --menu-background: rgba(15, 23, 34, 0.91);
-  --prompt-background: rgba(15, 23, 34, 0.93);
-  --suggestion-background: rgba(15, 23, 34, 0.92);
-  --notice-background: rgba(15, 23, 34, 0.95);
-  --tooltip-background: rgba(19, 28, 40, 0.97);
+  --menu-background: rgba(12, 21, 33, 0.92);
+  --prompt-background: rgba(12, 21, 33, 0.92);
+  --suggestion-background: rgba(12, 21, 33, 0.92);
+  --notice-background: rgba(12, 21, 33, 0.92);
+  --tooltip-background: rgba(19, 28, 40, 0.94);
   --ui-glass-strong: rgba(18, 27, 40, 0.85);
   --ui-glass: rgba(16, 25, 37, 0.78);
   --ui-glass-soft: rgba(25, 36, 50, 0.60);
@@ -2153,4 +2153,239 @@ body:not(.is-mobile).theme-dark
   .modal.mod-community-modal
   .community-modal-search {
   min-height: 50px !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Sidebar tab overflow lock
+
+   The window-control reserve (--frame-right-space plus the container's inline
+   padding) leaves a 300px sidebar with about 187px for its tab strip. Five
+   32px tabs fit; the sixth is pushed under the window controls and loses its
+   right edge, including the active-tab bottom line. Tighten only the crowded
+   state so the compact 32px rhythm remains the default. The 24-32px flexible
+   range fits six and seven tabs; eight or more still scrolls because the strip
+   already allows horizontal overflow.
+   ------------------------------------------------------------------------- */
+
+body:not(.is-mobile).theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  > .workspace-tabs.mod-top
+  > .workspace-tab-header-container
+  > .workspace-tab-header-container-inner:has(> .workspace-tab-header:nth-child(6)) {
+  gap: 0 !important;
+  padding-inline: 4px !important;
+}
+
+body:not(.is-mobile).theme-dark
+  :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split)
+  > .workspace-tabs.mod-top
+  > .workspace-tab-header-container
+  > .workspace-tab-header-container-inner:has(> .workspace-tab-header:nth-child(6))
+  > .workspace-tab-header {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 24px !important;
+  max-width: 32px !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Wrapped heading indicator lock
+
+   The upstream indicator is a one-line pseudo-element: a fixed 1.2-1.5em
+   tall in live preview, absolutely positioned at a fixed height in reading
+   view. When a heading wraps, the bar stops after the first line and the
+   second line loses the 9px indent. Keep the same 3px frost bar, but let it
+   follow the full heading block and indent every wrapped line in both modes.
+   ------------------------------------------------------------------------- */
+
+body:not(.heading-indicator-off)
+  :is(.markdown-rendered > :is(h1, h2, h3, h4, h5, h6),
+      .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6)) {
+  padding-inline-start: 9px !important;
+  text-indent: 0 !important;
+}
+
+body:not(.heading-indicator-off)
+  :is(.markdown-rendered > :is(h1, h2, h3, h4, h5, h6),
+      .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6))::before {
+  top: 4px !important;
+  bottom: 4px !important;
+  height: auto !important;
+}
+
+body:not(.heading-indicator-off)
+  .is-live-preview
+  :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+      .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
+  padding-inline-start: 9px !important;
+}
+
+body:not(.heading-indicator-off)
+  .is-live-preview
+  :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3,
+      .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6)::before {
+  position: absolute !important;
+  top: calc(4px + var(--p-spacing)) !important;
+  bottom: 4px !important;
+  left: 0 !important;
+  display: block !important;
+  width: 3px !important;
+  height: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+/* Obsidian drops the heading's top spacing on the first line of the editor. */
+body:not(.heading-indicator-off)
+  .is-live-preview
+  .cm-line.HyperMD-header:first-child::before {
+  top: 4px !important;
+}
+
+/* Obsidian also drops it on a heading that follows a heading through a
+   blank-only line; keep the bar aligned with the text in that state too. */
+body:not(.heading-indicator-off)
+  .is-live-preview
+  .cm-line.HyperMD-header
+  + .cm-line:not(.HyperMD-header):has(> br:only-child)
+  + .cm-line.HyperMD-header::before {
+  top: 4px !important;
+}
+
+@media print {
+  body:not(.heading-indicator-off) :is(h1, h2, h3, h4, h5, h6) {
+    padding-inline-start: 9px !important;
+    text-indent: 0 !important;
+  }
+
+  body:not(.heading-indicator-off) :is(h1, h2, h3, h4, h5, h6)::before {
+    top: 4px !important;
+    bottom: 4px !important;
+    height: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   MATERIAL TIERS
+
+   Glass should be paid for only where it can be seen. The reading surface
+   stays opaque (--background-primary #0e1621). Frame panels are translucent
+   enough for the ambient gradient to read through them, with no backdrop
+   blur because the thing behind them is a smooth fixed gradient. Overlays
+   sit over structured content, so they keep a strong blur and a higher tint
+   for text contrast.
+   ------------------------------------------------------------------------- */
+
+body.theme-dark {
+  --onx-overlay-tint: rgba(12, 21, 33, 0.92);
+  --onx-overlay-blur: blur(24px) saturate(1.16);
+}
+
+body:not(.is-mobile).theme-dark {
+  --onx-frame-edge: rgba(180, 215, 255, 0.16);
+  --onx-frame-edge-strong: rgba(180, 215, 255, 0.18);
+
+  /* Frame highlights are slightly clearer now that the tint is lighter. */
+  --glass-hi: rgba(214, 235, 255, 0.075);
+  --glass-edge-top: rgba(174, 211, 255, 0.28);
+}
+
+/* Frame panels: no backdrop blur. The fixed body gradient is already smooth,
+   so 18-36px of blur had almost nothing to diffuse and only cost GPU time. */
+body:not(.is-mobile).theme-dark
+  :is(.workspace-split.mod-root .workspace-tabs.mod-top,
+      .workspace-split.mod-left-split,
+      .workspace-split.mod-right-split,
+      .workspace-ribbon.mod-left,
+      .status-bar) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Keep the frame readable as a glass edge at the lower tint. */
+body:not(.is-mobile).theme-dark
+  .workspace-split.mod-root .workspace-tabs.mod-top {
+  box-shadow:
+    inset 0 0 0 1px var(--onx-frame-edge),
+    var(--glass-shadow) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace > .workspace-split.mod-left-split {
+  border-color: var(--onx-frame-edge-strong) !important;
+}
+
+body:not(.is-mobile).theme-dark
+  .workspace > .workspace-split.mod-right-split {
+  box-shadow:
+    inset 0 0 0 1px var(--onx-frame-edge),
+    var(--glass-shadow) !important;
+}
+
+/* The ribbon is the ambient rail: it already shows the gradient at 0% tint
+   and must not become a second panel glued to the rounded left dock. */
+body:not(.is-mobile).theme-dark
+  .workspace > .workspace-ribbon.side-dock-ribbon.mod-primary {
+  background: transparent !important;
+}
+
+/* Overlays: strong blur + a slightly lower tint so the glass is visible over
+   the text underneath, while the surfaces stay readable. */
+body:not(.is-mobile).theme-dark .menu {
+  --menu-background: var(--onx-overlay-tint);
+  background:
+    radial-gradient(
+      90% 72% at 102% 104%,
+      rgba(58, 120, 185, 0.12) 0%,
+      rgba(58, 120, 185, 0) 72%
+    ),
+    linear-gradient(180deg, rgba(214, 235, 255, 0.06), transparent 34%),
+    linear-gradient(165deg, rgba(15, 27, 43, 0.94), rgba(8, 16, 27, 0.90)) !important;
+  backdrop-filter: var(--onx-overlay-blur) !important;
+  -webkit-backdrop-filter: var(--onx-overlay-blur) !important;
+}
+
+body.theme-dark .prompt {
+  --prompt-background: var(--onx-overlay-tint);
+  background:
+    radial-gradient(
+      80% 80% at 100% 0%,
+      rgba(65, 137, 210, 0.16) 0%,
+      rgba(65, 137, 210, 0) 66%
+    ),
+    linear-gradient(180deg, rgba(214, 235, 255, 0.06), transparent 22%),
+    linear-gradient(155deg, rgba(14, 26, 42, 0.94), rgba(8, 16, 27, 0.90)) !important;
+  backdrop-filter: var(--onx-overlay-blur) !important;
+  -webkit-backdrop-filter: var(--onx-overlay-blur) !important;
+}
+
+body.theme-dark .modal:is(.mod-settings, .mod-community-modal) {
+  --modal-background: var(--onx-overlay-tint);
+  --settings-background: var(--onx-overlay-tint);
+  background:
+    radial-gradient(
+      62% 56% at 102% 104%,
+      rgba(58, 120, 185, 0.15) 0%,
+      rgba(58, 120, 185, 0) 72%
+    ),
+    radial-gradient(
+      54% 48% at 0% 0%,
+      rgba(66, 112, 158, 0.22) 0%,
+      rgba(66, 112, 158, 0) 72%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(11, 20, 32, 0.94) 0%,
+      rgba(14, 25, 39, 0.92) 55%,
+      rgba(17, 34, 55, 0.88) 100%
+    ) !important;
+  backdrop-filter: var(--onx-overlay-blur) !important;
+  -webkit-backdrop-filter: var(--onx-overlay-blur) !important;
+}
+
+/* The dimmed layer behind a modal does not need a second strong blur; the
+   modal itself owns the frosted surface. */
+body.theme-dark .modal-bg {
+  backdrop-filter: blur(4px) saturate(0.96) !important;
+  -webkit-backdrop-filter: blur(4px) saturate(0.96) !important;
 }

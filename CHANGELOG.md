@@ -2,6 +2,14 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.12 - 2026-12-09
+
+- Let the 3px heading accent bar span wrapped H1-H6 blocks in reading view and live preview; wrapped lines keep the 9px heading indent.
+- Tightened sidebar tab strips with six or more tabs so the active tab is no longer clipped by the window-control reserve; five tabs keep the original 32px rhythm.
+- Rebalanced the glass material into three tiers: reading surfaces stay opaque; frame surfaces use 0.74-0.76 tint with no backdrop blur; menus, command palette, and settings keep 0.90-0.94 tint with a 24px blur.
+- Removed the status bar backdrop blur and strengthened the frame hairlines/sheen at the lower tint. The ribbon remains a transparent ambient rail.
+- Frame faint text stays at WCAG AA (5.34:1 at the brightest ambient); body text remains at 15.58:1.
+
 ## 1.0.11 - 2026-12-06
 
 - Reduced desktop Settings and Community search fields from 48px to a compact 36px control height, with tighter surrounding padding and icon alignment.
