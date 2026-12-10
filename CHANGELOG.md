@@ -2,6 +2,12 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.14 - 2026-12-10
+
+- Let the Community theme browser search use up to 640px on wide modals instead of the upstream 500px cap.
+- Made bold text neutral and softened body text to #cedaea (about 12.8:1), leaving the frost blue for links, inline code, and interaction; removed negative heading tracking for CJK.
+- Added a prefers-reduced-transparency fallback: frame surfaces, menus, prompts, settings, and the status bar switch to solid unblurred surfaces.
+
 ## 1.0.13 - 2026-12-10
 
 - Unified the desktop Settings and Community search fields at one 12px radius (Settings was 14px) and replaced the hard 3px focus halo with a soft glow behind the single border.
