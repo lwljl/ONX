@@ -2,6 +2,13 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.13 - 2026-12-10
+
+- Unified the desktop Settings and Community search fields at one 12px radius (Settings was 14px) and replaced the hard 3px focus halo with a soft glow behind the single border.
+- Hid the command palette clear button while the input is empty, and made it a dimmed ghost that reaches full opacity on hover when there is text to clear.
+- Added a README recommended-font section for 霞鹜文楷等宽 (LXGW WenKai Mono), which is used in the preview screenshot but is not bundled with the theme.
+- Localized the ONX Motion plugin description for the Chinese settings UI.
+
 ## 1.0.12 - 2026-12-09
 
 - Let the 3px heading accent bar span wrapped H1-H6 blocks in reading view and live preview; wrapped lines keep the 9px heading indent.

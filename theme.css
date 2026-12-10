@@ -1,5 +1,5 @@
 /*!
- * ONX Frost Glass 1.0.12
+ * ONX Frost Glass 1.0.13
  * Generated file: edit src/theme.css and src/onx-refinements.css instead.
  * Derived from Border by Akifyss and obsidian-theme-maple by subframe7536.
  * ONX modifications are licensed under the MIT License.
@@ -13566,4 +13566,59 @@ body.theme-dark .modal:is(.mod-settings, .mod-community-modal) {
 body.theme-dark .modal-bg {
   backdrop-filter: blur(4px) saturate(0.96) !important;
   -webkit-backdrop-filter: blur(4px) saturate(0.96) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   P2 input polish
+
+   Both desktop search fields use the same 36px height; keep one 12px radius
+   instead of a 14px pill on Settings. The focus treatment stays a single
+   crisp border plus a diffuse glow instead of a hard-edged second ring.
+   ------------------------------------------------------------------------- */
+
+body:not(.is-mobile).theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container,
+body:not(.is-mobile).theme-dark
+  .modal.mod-community-modal
+  .community-modal-search
+  .search-input-container {
+  border-radius: 12px !important;
+}
+
+body.theme-dark
+  .modal.mod-settings
+  .setting-search-container
+  .search-input-container:is(:focus-within, .is-active),
+body.theme-dark
+  .modal.mod-community-modal
+  .community-modal-search
+  .search-input-container:is(:focus-within, .is-active) {
+  border-color: rgba(111, 181, 255, 0.72) !important;
+  box-shadow:
+    0 0 12px 1px rgba(76, 151, 240, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.075) !important;
+}
+
+/* The command palette clear control should only appear when there is
+   something to clear, and should not outshine the selected command. */
+body.theme-dark .prompt {
+  --search-clear-button-color: var(--text-faint);
+}
+
+body.theme-dark .prompt .search-input-clear-button {
+  opacity: 0.55;
+  transition: opacity 100ms ease;
+}
+
+body.theme-dark .prompt .search-input-clear-button:hover {
+  opacity: 1;
+}
+
+body.theme-dark
+  .prompt-input-container:has(input:placeholder-shown)
+  .search-input-clear-button {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
