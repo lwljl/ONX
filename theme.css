@@ -1,5 +1,5 @@
 /*!
- * ONX Frost Glass 1.0.13
+ * ONX Frost Glass 1.0.14
  * Generated file: edit src/theme.css and src/onx-refinements.css instead.
  * Derived from Border by Akifyss and obsidian-theme-maple by subframe7536.
  * ONX modifications are licensed under the MIT License.
@@ -11184,7 +11184,7 @@ body:not(.is-mobile).theme-dark .workspace:not(.is-right-sidedock-open) .workspa
 
 body.theme-dark:not(.is-mobile) {
   /* 色彩 */
-  --text-normal: #e8eef7;
+  --text-normal: #cedaea;
   --text-muted: #b9c4d2;
   --text-faint: #91a4b8;
   --text-on-accent: #08131f;
@@ -11632,7 +11632,7 @@ body.theme-dark:not(.is-mobile)
 
 .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
 .markdown-preview-view :is(h1, h2, h3, h4, h5, h6) {
-  letter-spacing: -0.012em;
+  letter-spacing: 0;
 }
 
 .inline-title {
@@ -12411,7 +12411,7 @@ body.theme-dark {
   --interactive-accent-hover: #9dcfff !important;
   --interactive-accent-hsl: 212, 89%, 68% !important;
   --background-modifier-border-focus: rgba(111, 181, 255, 0.62) !important;
-  --bold-color: #b9dcff !important;
+  --bold-color: var(--text-normal) !important;
   --inline-code-color: #a9d4ff !important;
   --inline-code-background-dark: rgba(92, 166, 255, 0.105) !important;
   --inline-code-line: rgba(129, 195, 255, 0.22) !important;
@@ -13621,4 +13621,57 @@ body.theme-dark
   .search-input-clear-button {
   opacity: 0 !important;
   pointer-events: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   P3 polish
+
+   Community search gets more room in a wide theme browser; body text and bold
+   stop using the same frost blue as links; and the glass surfaces collapse to
+   solid, unblurred surfaces when the OS asks for reduced transparency.
+   ------------------------------------------------------------------------- */
+
+body:not(.is-mobile).theme-dark
+  .modal.mod-community-modal
+  .community-modal-search {
+  max-width: 640px !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body.theme-dark:not(.is-mobile) {
+    --glass-tint: #0b131e;
+    --glass-tint-root: #0c1521;
+    --onx-overlay-tint: #0c1521;
+    --tooltip-background: #0c1521;
+    --notice-background: #0c1521;
+    --suggestion-background: #0c1521;
+  }
+
+  body:not(.is-mobile).theme-dark .menu,
+  body.theme-dark .prompt,
+  body.theme-dark .modal:is(.mod-settings, .mod-community-modal) {
+    --modal-background: #0c1521;
+    --settings-background: #0c1521;
+    background: #0c1521 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  body:not(.is-mobile).theme-dark .modal.mod-community-modal {
+    background: #0c1521 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  body.theme-dark .modal-bg {
+    background-color: #050a11 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  body:not(.is-mobile).theme-dark .status-bar {
+    background: #0b131e !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
 }
