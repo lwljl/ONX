@@ -3,7 +3,7 @@
   "name": "ONX Motion",
   "version": "1.1.1",
   "minAppVersion": "1.15.0",
-  "description": "Adds subtle frost-blue glass motion when switching files and tabs.",
+  "description": "为切换文件与标签页提供克制的霜蓝玻璃滑动动效。",
   "author": "ONX",
   "isDesktopOnly": true
 }
