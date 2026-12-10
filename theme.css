@@ -13647,7 +13647,7 @@ body:not(.is-mobile).theme-dark
     --suggestion-background: #0c1521;
   }
 
-  body.theme-dark .menu,
+  body:not(.is-mobile).theme-dark .menu,
   body.theme-dark .prompt,
   body.theme-dark .modal:is(.mod-settings, .mod-community-modal) {
     --modal-background: #0c1521;
