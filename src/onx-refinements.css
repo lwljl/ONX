@@ -264,6 +264,7 @@ body:not(.is-mobile).theme-dark.is-hidden-frameless
   flex: 0 0 26px !important;
   width: 26px !important;
   height: 26px !important;
+  justify-content: center !important;
   min-width: 26px !important;
   min-height: 26px !important;
   max-width: 26px !important;
@@ -331,6 +332,76 @@ body:not(.is-mobile)
   .titlebar-button.mod-close:is(:hover, :focus-visible)
   > svg {
   color: #fff2ef !important;
+}
+
+/* Obsidian opens Settings in a separate popout window on desktop. Keep its
+   titlebar at the control height, hide the repeated "Settings - vault -
+   Obsidian" text, and reserve the same 30px band inside the modal content.
+   The popout edge stays flush while its window controls no longer float over
+   the search field or settings cards. */
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings) {
+  padding: 0 !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  > .titlebar {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 100 !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  > .titlebar
+  .titlebar-inner {
+  height: 30px !important;
+  min-height: 30px !important;
+  overflow: hidden !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  > .titlebar
+  .titlebar-text {
+  display: none !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  .modal.mod-settings {
+  height: 100% !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  .modal.mod-settings
+  > .modal-content {
+  padding-top: 30px !important;
+  box-sizing: border-box !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  > .titlebar
+  .titlebar-button-container.mod-right {
+  top: 0 !important;
+  right: 17px !important;
+  height: 30px !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  > .titlebar
+  .titlebar-button-container.mod-right
+  .titlebar-button {
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  .modal.mod-settings
+  :is(.modal-header-button, .modal-close-button) {
+  display: none !important;
 }
 
 /* 当前标签使用琥珀微光，避免蓝底与橙选中态互相竞争 */
