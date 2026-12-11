@@ -2,6 +2,12 @@
 
 All notable changes to ONX Frost Glass are documented here.
 
+## 1.0.15 - 2026-12-11
+
+- Centered the minimize, maximize, and close SVGs inside the 26px window-control buttons; all three were left-aligned by 6px.
+- Collapsed the Settings popout window's redundant 30px titlebar into an 8px transparent drag strip and hid the repeated "Settings - vault - Obsidian" text.
+- Gave the Settings popout a 16px rounded surface flush with the window frame, replacing the inset card gutter.
+
 ## 1.0.14 - 2026-12-10
 
 - Let the Community theme browser search use up to 640px on wide modals instead of the upstream 500px cap.

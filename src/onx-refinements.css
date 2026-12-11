@@ -264,6 +264,7 @@ body:not(.is-mobile).theme-dark.is-hidden-frameless
   flex: 0 0 26px !important;
   width: 26px !important;
   height: 26px !important;
+  justify-content: center !important;
   min-width: 26px !important;
   min-height: 26px !important;
   max-width: 26px !important;
@@ -331,6 +332,45 @@ body:not(.is-mobile)
   .titlebar-button.mod-close:is(:hover, :focus-visible)
   > svg {
   color: #fff2ef !important;
+}
+
+/* Obsidian opens Settings in a separate popout window on desktop. Its 30px
+   titlebar repeats the Settings title and steals vertical space. Keep only a
+   slim transparent strip so the popout window remains draggable, and let the
+   16px modal edge sit flush with the window frame. */
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings) {
+  padding: 0 !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  > .titlebar {
+  height: 8px !important;
+  min-height: 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  > .titlebar
+  .titlebar-inner {
+  height: 8px !important;
+  min-height: 8px !important;
+  overflow: hidden !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  > .titlebar
+  .titlebar-text {
+  display: none !important;
+}
+
+body.is-popout-window.is-popout-modal:has(> .modal.mod-settings)
+  .modal.mod-settings {
+  height: 100% !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
 }
 
 /* 当前标签使用琥珀微光，避免蓝底与橙选中态互相竞争 */
