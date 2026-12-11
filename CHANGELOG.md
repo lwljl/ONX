@@ -5,7 +5,8 @@ All notable changes to ONX Frost Glass are documented here.
 ## 1.0.15 - 2026-12-11
 
 - Centered the minimize, maximize, and close SVGs inside the 26px window-control buttons; all three were left-aligned by 6px.
-- Collapsed the Settings popout window's redundant 30px titlebar into an 8px transparent drag strip and hid the repeated "Settings - vault - Obsidian" text.
+- Hid the repeated Settings popout title text and reserved a 30px window-control band, so the three window buttons no longer cover the search field or settings cards. The duplicate popout modal close is hidden; the window close button remains the close affordance.
+- Fixed the popout window buttons inheriting 16px horizontal padding, which collapsed their 14px SVGs to zero width. All three buttons are now 26px and fit inside the 86px capsule.
 - Gave the Settings popout a 16px rounded surface flush with the window frame, replacing the inset card gutter.
 
 ## 1.0.14 - 2026-12-10
